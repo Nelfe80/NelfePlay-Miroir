@@ -1,0 +1,93 @@
+{
+    "schema": 1,
+    "slug": "diablo",
+    "title": "Diablo",
+    "source": "screenscraper",
+    "ss_game_id": 291004,
+    "credit": "ScreenScraper.fr",
+    "facts": {
+        "ss_game_id": 291004,
+        "release_year": 1996,
+        "publisher": "Blizzard Entertainment",
+        "developer": "Blizzard North",
+        "players": "1-4",
+        "system_label": "PC Windows"
+    },
+    "text": {
+        "fr": {
+            "name": "Diablo",
+            "genre": "Action RPG",
+            "synopsis": "Il y a longtemps, une guerre secrète faisait rage entre le Ciel et l'Enfer, au cours de laquelle les deux camps utilisaient l'humanité comme monnaie d'échange. Tandis que les maux suprêmes de l'Enfer étaient engagés dans cette guerre, leurs lieutenants de moindre rang complotèrent pour les renverser. Ils se mutinèrent soudainement avec les forces combinées de l'Enfer et parvinrent à vaincre les trois Primordiaux. Dépouillés de leur pouvoir, ceux-ci furent bannis dans le monde des mortels. Lorsque des agents humains du Ciel découvrirent cela, ils retrouvèrent les trois Primordiaux et les emprisonnèrent dans des prisons de gemmes, envoyant chacun d'eux dans un coin différent de la Terre et les plaçant sous surveillance afin d'empêcher toute évasion.",
+            "synopsis_lang": "fr"
+        },
+        "en": {
+            "name": "Diablo",
+            "genre": "Action RPG",
+            "synopsis": "Long ago a secret war raged between Heaven and Hell, each using humanity as its pawns. While the Prime Evils of Hell were engaged in war their lesser lieutenants conspired to overthrow them. They mutinied suddenly with the combined forces of Hell, overwhelming the three Primes. Stripped of their power, they were banished to the mortal realm. Human agents of Heaven, upon discovering this, found the three Primes and sealed them within gemstone prisons, each of them sent to a different corner of the earth and kept under guard to prevent them from escaping.\r\n\r\nAs years turns to centuries, however, the power of Heaven's agents waned, until eventually not even the people of the town of Tristram knew that buried deep under their chapel was the soul of the Lord of Terror, Diablo. As the strength of his prison waned Diablo reached out into the world, corrupting the dreams of the land's good king, driving him to attack his neighbors. The nation of Khanduras fought wars with no intention of winning, desiring only slaughter and suffering. Now the lands lay scorched, home only to monsters and the dead. Rumors spread of a way to stop the demons, as well as rumors of great wealth, and both draw adventurers from far to the small town of Tristram.",
+            "synopsis_lang": "en"
+        }
+    },
+    "media": {
+        "fanart": {
+            "file": "fanart.jpg",
+            "sha256": "53d3128ecce52d71fab2025d36ae8b465c7fc0751e1d45e34b177dab69a5ed1c",
+            "width": 1920,
+            "height": 1080,
+            "region": "wor",
+            "ref": "https://neoclone.screenscraper.fr/api2/mediaJeu.php?systemeid=138&jeuid=291004&media=fanart",
+            "fetched_at": "2026-12-02T20:49:29+00:00"
+        },
+        "wheel": {
+            "file": "wheel.png",
+            "sha256": "533e39d21dfcca17564e421173793ed83c36259dd3eb881ce3f216471473d41f",
+            "width": 600,
+            "height": 202,
+            "region": "wor",
+            "ref": "https://neoclone.screenscraper.fr/api2/mediaJeu.php?systemeid=138&jeuid=291004&media=wheel%28wor%29",
+            "fetched_at": "2026-12-02T20:49:31+00:00"
+        },
+        "box-2d": {
+            "file": "box2d.png",
+            "sha256": "9c59a2ba3c13e6ce2ec5b3c1b6bd0c742e548c12feb19d71831b326dcb59f04f",
+            "width": 516,
+            "height": 680,
+            "region": "us",
+            "ref": "https://neoclone.screenscraper.fr/api2/mediaJeu.php?systemeid=138&jeuid=291004&media=box-2D%28us%29",
+            "fetched_at": "2026-12-02T20:49:32+00:00"
+        },
+        "support-2d": {
+            "file": "support2d.png",
+            "sha256": "46bc71ba607887ec17aa01ef0144ac60b35d15329a53bb2e15a984b024639da3",
+            "width": 600,
+            "height": 600,
+            "region": "de",
+            "ref": "https://neoclone.screenscraper.fr/api2/mediaJeu.php?systemeid=138&jeuid=291004&media=support-2D%28de%29",
+            "fetched_at": "2026-12-02T20:49:34+00:00"
+        },
+        "sstitle": {
+            "file": "sstitle.jpg",
+            "sha256": "16d9deab9b7d908f9f7848a2b0be8900eab8b09ddcb95ba63c95c2b68d0cf240",
+            "width": 640,
+            "height": 480,
+            "region": "us",
+            "ref": "https://neoclone.screenscraper.fr/api2/mediaJeu.php?systemeid=138&jeuid=291004&media=sstitle%28us%29",
+            "fetched_at": "2026-12-02T20:49:35+00:00"
+        },
+        "ss": [
+            {
+                "file": "ss1.png",
+                "sha256": "e362c9e502f93ed7ece8e3d3b6b23a969976498b306619292af3cd96583ef60f",
+                "width": 640,
+                "height": 480,
+                "region": "wor",
+                "ref": "https://neoclone.screenscraper.fr/api2/mediaJeu.php?systemeid=138&jeuid=291004&media=ss%28wor%29",
+                "fetched_at": "2026-12-02T20:49:37+00:00"
+            }
+        ]
+    },
+    "absent": [
+        "flyer"
+    ],
+    "fetched_at": "2026-12-02T20:49:29+00:00",
+    "status": "done"
+}
