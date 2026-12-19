@@ -1,0 +1,94 @@
+{
+    "schema": 1,
+    "slug": "dune2-multiplayer",
+    "title": "Dune II",
+    "source": "screenscraper",
+    "ss_game_id": 93,
+    "credit": "ScreenScraper.fr",
+    "facts": {
+        "ss_game_id": 93,
+        "release_year": 1994,
+        "publisher": "Virgin",
+        "developer": "Westwood Studios",
+        "players": "1",
+        "system_label": "Megadrive"
+    },
+    "text": {
+        "fr": {
+            "name": "Dune II : The Battle for Arrakis",
+            "genre": "Stratégie",
+            "synopsis": "Dune II : La Bataille d'Arrakis est un jeu de stratégie en temps réel sur Megadrive basé sur l'univers de la série Dune de Frank Herbert. Le joueur contrôle l'une des trois maisons et doit remplir différentes missions (rapporter de l'épice, tuez tous les ennemis...) pour remporter la campagne.",
+            "synopsis_lang": "fr"
+        },
+        "en": {
+            "name": "Dune II : The Battle for Arrakis",
+            "genre": "Strategy",
+            "synopsis": "Westwood Studios' Dune II received a major overhaul for the Sega Genesis, featuring new graphics, streamlined controls, a revised tech tree and completely new levels while retaining its core concept.\r\n\r\nPlayers control one of three Houses sent by the Emperor to mine Spice Melange on Arrakis, winning through a series of consecutive battles by gathering spice, constructing bases and building units to attack the enemy.\r\n\r\nThe original game's complex menu controls have been replaced by a context-sensitive cursor that lets units automatically move or attack based on what lies beneath it.\r\n\r\nThe tech tree has been simplified: Among other changes, concrete slabs are only available in the 4x4 size, there is only one type of vehicle factory and the advanced units do not require an IX research center anymore.\r\n\r\nFinally, the progression of levels in the console version is strictly linear, as there is no choice of the next map to be played as in the original version.",
+            "synopsis_lang": "en"
+        }
+    },
+    "media": {
+        "fanart": {
+            "file": "fanart.jpg",
+            "sha256": "2a73877eb8dea8aa462bede861db67ecb15198e9c41ba69a16c9f1fd59f027f3",
+            "width": 1920,
+            "height": 1080,
+            "region": "wor",
+            "ref": "https://neoclone.screenscraper.fr/api2/mediaJeu.php?systemeid=1&jeuid=93&media=fanart",
+            "fetched_at": "2026-11-28T17:54:48+00:00"
+        },
+        "wheel": {
+            "file": "wheel.png",
+            "sha256": "2983dea066babd89d3265305a9179e882a6e6add60b30a9233d9a9e09e0a8506",
+            "width": 600,
+            "height": 258,
+            "region": "eu",
+            "ref": "https://neoclone.screenscraper.fr/api2/mediaJeu.php?systemeid=1&jeuid=93&media=wheel-hd%28eu%29",
+            "fetched_at": "2026-11-28T20:14:29+00:00"
+        },
+        "box-2d": {
+            "file": "box2d.png",
+            "sha256": "245a6358684e43739697ce2606170a1197c85acfcf02de482e0feb505e861f92",
+            "width": 484,
+            "height": 680,
+            "region": "eu",
+            "ref": "https://neoclone.screenscraper.fr/api2/mediaJeu.php?systemeid=1&jeuid=93&media=box-2D%28eu%29",
+            "fetched_at": "2026-11-28T18:24:27+00:00"
+        },
+        "support-2d": {
+            "file": "support2d.png",
+            "sha256": "fa5f5f766522419d1412306f9527841d31708654aa72f47a422a2e566543621a",
+            "width": 600,
+            "height": 407,
+            "region": "us",
+            "ref": "https://neoclone.screenscraper.fr/api2/mediaJeu.php?systemeid=1&jeuid=93&media=support-2D%28us%29",
+            "fetched_at": "2026-11-28T17:54:54+00:00"
+        },
+        "sstitle": {
+            "file": "sstitle.png",
+            "sha256": "e3c9316551889814a4fe02fc4d873900929bf0afc666ae1a2d860097f8d5f4d1",
+            "width": 320,
+            "height": 224,
+            "region": "eu",
+            "ref": "https://neoclone.screenscraper.fr/api2/mediaJeu.php?systemeid=1&jeuid=93&media=sstitle%28eu%29",
+            "fetched_at": "2026-11-28T17:54:55+00:00"
+        },
+        "ss": [
+            {
+                "file": "ss1.png",
+                "sha256": "b8af88b443d421b47d103f45d9978deeb942cfbf28b8911c24ce75f34bbedd31",
+                "width": 320,
+                "height": 240,
+                "region": "wor",
+                "ref": "https://neoclone.screenscraper.fr/api2/mediaJeu.php?systemeid=1&jeuid=93&media=ss%28wor%29",
+                "fetched_at": "2026-11-28T17:54:56+00:00"
+            }
+        ]
+    },
+    "absent": [
+        "flyer"
+    ],
+    "fetched_at": "2026-11-28T23:13:19+00:00",
+    "media_region": "eu",
+    "status": "done"
+}

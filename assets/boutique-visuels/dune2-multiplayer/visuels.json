@@ -1,0 +1,7 @@
+{
+    "box": "boite.webp",
+    "support": "cartouche.webp",
+    "console": "console.webp",
+    "fictifs": true,
+    "captures": ["capture1.webp", "capture-reglages.webp", "capture2.webp", "capture3.webp"]
+}
