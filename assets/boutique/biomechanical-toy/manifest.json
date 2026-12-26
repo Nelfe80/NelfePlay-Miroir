@@ -1,0 +1,85 @@
+{
+    "schema": 1,
+    "slug": "biomechanical-toy",
+    "title": "Biomechanical Toy",
+    "source": "screenscraper",
+    "ss_game_id": 40235,
+    "credit": "ScreenScraper.fr",
+    "facts": {
+        "ss_game_id": 40235,
+        "release_year": 1995,
+        "publisher": "Gaelco",
+        "developer": "Zeus Software",
+        "players": "1",
+        "system_label": "Gaelco"
+    },
+    "text": {
+        "fr": {
+            "name": "Biomechanical Toy",
+            "genre": "Plateforme / Shooter Scrolling",
+            "synopsis": "Un excellent jeu de plateformes action au graphisme léché et à la réalisation nerveuse et splendide, que je vous conseille sans restriction et qui, de plus, est peu connu.",
+            "synopsis_lang": "fr"
+        },
+        "en": {
+            "name": "Biomechanical Toy",
+            "genre": "Platform / Shooter Scrolling",
+            "synopsis": "Biomechanical Toy is an eightway-scrolling platform shoot-em-up set in a world of magically-animated toys, in which the magical pendulum that animates the toys has been stolen by the evil 'Scrubby', a criminal once imprisoned for trying to steal the pendulum who has managed to escape and take his revenge. The player takes on the role of Inguz and is tasked with freeing the few remaining good toys that are trapped throughout the stages, while destroying or avoiding the many evil toys that now patrol the kingdom. \r\n\r\nInguz carries a basic, single-firing pistol, although additional ammo clips can be found throughout the game that upgrade the gun with either extra shot power, automatic firing or exploding bullets. When the gun's current ammo clip is empty, Inguz will take a moment to reload, leaving him vulnerable to attack. Freed toys will give help to Inguz by providing additional firepower for a short time.\r\n\r\nInguz begins each stage and each new life with a full health meter of eighty units, but food can be found that will replenish the meter. The player can lose a life either by running out of health, falling off the bottom of the screen (or into a hazard, such as a lava pit), or by running out of time. Clearing each stage awards bonus points based on both remaining time and health units.\r\n\r\nCheckpoints - indicated by red flags - are located at certain points throughout the stages. In the event of losing a life, play restarts from the last checkpoint reached. Objects with Inguz's face on them (such as wooden chests and balloons) release bonus items when shot. \r\n\r\nAn abstract, oriental-looking face occasionally forms part of a level's platform which, when shot, releases balloons which can in turn be shot for bonus items. A giant flying hat also occasionally appears and will drop bonus items when shot. Smart Bombs can also be found at certain points that, when run into by Inguz, will damage or destroy all enemy toys on screen.",
+            "synopsis_lang": "en"
+        }
+    },
+    "media": {
+        "fanart": {
+            "file": "fanart.jpg",
+            "sha256": "05b98aa7767c7ac1311768acd181a7affc0225b4a5a2e5a7b815331a8c549b7e",
+            "width": 1920,
+            "height": 1080,
+            "region": "wor",
+            "ref": "https://neoclone.screenscraper.fr/api2/mediaJeu.php?systemeid=194&jeuid=40235&media=fanart",
+            "fetched_at": "2026-12-11T11:04:32+00:00"
+        },
+        "wheel": {
+            "file": "wheel.png",
+            "sha256": "a9841e83101906ef1ffd914e43c65a8f2429e82d786081763ad7991c51c56f5a",
+            "width": 400,
+            "height": 128,
+            "region": "wor",
+            "ref": "https://neoclone.screenscraper.fr/api2/mediaJeu.php?systemeid=194&jeuid=40235&media=wheel%28wor%29",
+            "fetched_at": "2026-12-11T11:04:33+00:00"
+        },
+        "box-2d": {
+            "file": "box2d.png",
+            "sha256": "2038e30f9562c50901dd754b53ef9f8db96baac2fb9b4813d264612adc0475f8",
+            "width": 497,
+            "height": 680,
+            "region": "wor",
+            "ref": "https://neoclone.screenscraper.fr/api2/mediaJeu.php?systemeid=194&jeuid=40235&media=box-2D%28wor%29",
+            "fetched_at": "2026-12-11T11:04:35+00:00"
+        },
+        "sstitle": {
+            "file": "sstitle.png",
+            "sha256": "bdb964cf77c2653f9bd2b7a0c21dc802583c27981bb692588af350c15dbb2534",
+            "width": 320,
+            "height": 240,
+            "region": "wor",
+            "ref": "https://neoclone.screenscraper.fr/api2/mediaJeu.php?systemeid=194&jeuid=40235&media=sstitle%28wor%29",
+            "fetched_at": "2026-12-11T11:04:36+00:00"
+        },
+        "ss": [
+            {
+                "file": "ss1.png",
+                "sha256": "191d5784d44021187d5e600d7ddd0dc6eba49ae0a0bc01c9ef85a33758f51bdd",
+                "width": 320,
+                "height": 240,
+                "region": "wor",
+                "ref": "https://neoclone.screenscraper.fr/api2/mediaJeu.php?systemeid=194&jeuid=40235&media=ss%28wor%29",
+                "fetched_at": "2026-12-11T11:04:38+00:00"
+            }
+        ]
+    },
+    "absent": [
+        "support-2d",
+        "flyer"
+    ],
+    "fetched_at": "2026-12-11T11:04:32+00:00",
+    "status": "done"
+}

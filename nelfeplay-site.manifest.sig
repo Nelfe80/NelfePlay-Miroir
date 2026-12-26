@@ -1,0 +1,1 @@
+{"format":1,"alg":"ECDSA_P256_SHA256_DER","key_id":"ac42342aeb27b98beabd6964aa675d9a9dc08854edfd714bac26627d0930bacd","manifest_sha256":"58c0463402c5790986024381532700fd16787e610ca45d22eebf8a7a483aa460","signature":"MEQCIGC2eRbgMmUdxtSYq7Hf_NmXiR4xfNHCHtvboe7UfH--AiBpt2TFGhbQjWJSYmzJfLfqnQ9SYtpy3eEODBVwQz2kYA"}
