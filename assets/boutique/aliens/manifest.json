@@ -1,0 +1,100 @@
+{
+    "schema": 1,
+    "slug": "aliens",
+    "title": "Aliens",
+    "source": "screenscraper",
+    "ss_game_id": 39977,
+    "credit": "ScreenScraper.fr",
+    "facts": {
+        "ss_game_id": 39977,
+        "release_year": 1990,
+        "publisher": "Konami",
+        "developer": "Konami",
+        "players": "1-2",
+        "system_label": "Konami Classics"
+    },
+    "text": {
+        "fr": {
+            "name": "Aliens",
+            "genre": "Beat'em All",
+            "synopsis": "Aliens est un jeu d'arcade basé sur le film Aliens de 1986. Vous incarnez des Marines féminines et vous devez explorer et détruire tous les extraterrestres qui ont pris le contrôle d'une colonie spatiale désormais abandonnée LV426 Acheron. Si vous pouvez trouver des survivants, essayez de les sauver. En plus de votre arme normale, il existe d'autres armes qui peuvent être utilisées pour vous aider. Un Caterpillar P-5000 peut également être trouvé et utilisé.",
+            "synopsis_lang": "fr"
+        },
+        "en": {
+            "name": "Aliens",
+            "genre": "Beat'em Up",
+            "synopsis": "Aliens is an arcade game based loosely on the 1986 movie Aliens. You and a friend play female Marines and you must explore and destroy all aliens who have taken over a now abandoned space settlement LV426 Acheron. If you can find any survivors try to rescue them. As well as your normal gun there are other weapons that can be used to help you. A Caterpillar P-5000 can also be found and used. Aliens is mainly a side view horizontal shooter where the screen scrolls as you move from left to right. Some parts of the game require you to look behind the hero firing into the screen as aliens come towards from the distance as well as moving in other directions like in a lift. You can also be driving into the screen trying to shoot aliens.",
+            "synopsis_lang": "en"
+        }
+    },
+    "media": {
+        "fanart": {
+            "file": "fanart.jpg",
+            "sha256": "d9f4e0255de5cfa025bd096cbb70e0dd06b2627bcf2c6b1bb53d61f2f3d7e9e8",
+            "width": 1920,
+            "height": 1080,
+            "region": "wor",
+            "ref": "https://neoclone.screenscraper.fr/api2/mediaJeu.php?systemeid=158&jeuid=39977&media=fanart",
+            "fetched_at": "2026-12-04T13:41:34+00:00"
+        },
+        "wheel": {
+            "file": "wheel.png",
+            "sha256": "ab04eb2cf0c2adb06134448f9b0baf5d6fd4eda959ad6b6e3c6fe953c63f48e3",
+            "width": 600,
+            "height": 180,
+            "region": "wor",
+            "ref": "https://neoclone.screenscraper.fr/api2/mediaJeu.php?systemeid=158&jeuid=39977&media=wheel%28wor%29",
+            "fetched_at": "2026-12-04T13:41:36+00:00"
+        },
+        "box-2d": {
+            "file": "box2d.png",
+            "sha256": "90c6281552d733f3a5dc677305659f5bf610ff5f889bbb8eddfbdbce7ae74300",
+            "width": 497,
+            "height": 680,
+            "region": "wor",
+            "ref": "https://neoclone.screenscraper.fr/api2/mediaJeu.php?systemeid=158&jeuid=39977&media=box-2D%28wor%29",
+            "fetched_at": "2026-12-04T13:41:37+00:00"
+        },
+        "support-2d": {
+            "file": "support2d.png",
+            "sha256": "a174fcef127c236b2a58ad79c1a05d2d75f794e9331af8506a799fd3e82c18e4",
+            "width": 444,
+            "height": 900,
+            "region": "wor",
+            "ref": "https://neoclone.screenscraper.fr/api2/mediaJeu.php?systemeid=158&jeuid=39977&media=support-2D%28wor%29",
+            "fetched_at": "2026-12-04T13:41:39+00:00"
+        },
+        "sstitle": {
+            "file": "sstitle.png",
+            "sha256": "3a429750f513a9a8e7cd024292bfdd5444de296b1f72b75655f076c47e33452e",
+            "width": 288,
+            "height": 224,
+            "region": "wor",
+            "ref": "https://neoclone.screenscraper.fr/api2/mediaJeu.php?systemeid=158&jeuid=39977&media=sstitle%28wor%29",
+            "fetched_at": "2026-12-04T13:41:40+00:00"
+        },
+        "flyer": {
+            "file": "flyer.jpg",
+            "sha256": "9b45fba4bb4239287403ac2db6fa7028465de3ef0a53a3a7a582d1a5d126220e",
+            "width": 830,
+            "height": 1108,
+            "region": "wor",
+            "ref": "https://neoclone.screenscraper.fr/api2/mediaJeu.php?systemeid=158&jeuid=39977&media=flyer%28wor%29",
+            "fetched_at": "2026-12-04T13:41:42+00:00"
+        },
+        "ss": [
+            {
+                "file": "ss1.png",
+                "sha256": "7891e2299ab40330421a6564d407dbd5dd3f9442e0fe11726ae6a5a74971209a",
+                "width": 288,
+                "height": 224,
+                "region": "wor",
+                "ref": "https://neoclone.screenscraper.fr/api2/mediaJeu.php?systemeid=158&jeuid=39977&media=ss%28wor%29",
+                "fetched_at": "2026-12-04T13:41:43+00:00"
+            }
+        ]
+    },
+    "absent": [],
+    "fetched_at": "2026-12-04T13:41:33+00:00",
+    "status": "done"
+}

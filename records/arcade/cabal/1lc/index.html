@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cabal · records certifiés - NelfePlay</title>
+<meta name="description" content="Classement certifié de Sonic the Hedgehog (Mega Drive, 1cc) sur NelfePlay. Scores mesurés sur la machine, signés (ECDSA P-256) et vérifiés. Page statique, aucune requête serveur.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ctext y='14' font-size='14'%3E%F0%9F%8F%85%3C/text%3E%3C/svg%3E">
+<style>
+  :root{--ink:#f5f7fb;--dim:#ccd5e5;--faint:#8f9bb0;--panel:#0c111d;--panel2:#111827;--line:#1e2740;--line2:#2b3a5c;
+    --brand:#865DFF;--ring:#ffcb05;--hill:#A98BFF;--hill-lo:#5B34D6;--gold:#ffc96b;--silver:#cdd8ee;--copper:#e08a4d;--pending:#ff9d3c;--scan:rgba(255,255,255,.028)}
+  *{box-sizing:border-box}html,body{margin:0}
+  body{background:radial-gradient(1200px 700px at 50% -12%,#865DFF14,transparent 60%),repeating-linear-gradient(0deg,transparent 0 2px,var(--scan) 2px 3px),linear-gradient(180deg,#0a0f1a,#060811 62%);
+    color:var(--ink);font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased;min-height:100vh}
+  .wrap{max-width:940px;margin:0 auto;padding:clamp(18px,3vw,44px) clamp(14px,4vw,28px) 72px}
+  .topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+  .logo{display:flex;align-items:center;font-weight:700;font-size:17px}.logo b{font-weight:inherit;color:var(--brand)}
+  .logo .tag{margin-left:10px;font-size:10.5px;letter-spacing:.24em;color:var(--hill);border:1px solid var(--hill-lo);border-radius:6px;padding:2px 7px;text-transform:uppercase}
+  .langs{display:flex;gap:2px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:3px}
+  .langs button{all:unset;cursor:pointer;font-size:12px;padding:5px 9px;border-radius:7px;color:var(--dim)}
+  .langs button[aria-current="true"]{background:var(--brand);color:#fff;font-weight:700}
+  .langs button:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+  .checker{height:12px;border-radius:3px;margin:20px 0 8px;background:repeating-conic-gradient(var(--hill) 0 25%,var(--hill-lo) 0 50%) 0 0/26px 26px;box-shadow:0 6px 22px #865DFF33,inset 0 -7px 12px #00000040}
+  h1{font-size:clamp(30px,6.5vw,58px);line-height:.98;margin:.18em 0 .05em;font-weight:900;letter-spacing:-.02em;text-wrap:balance;text-shadow:0 2px 0 #0a0f1a,0 0 34px #865DFF40}
+  h1 b{color:var(--brand)}
+  /* Logo système en couleur, sur fond transparent (variante « -w » privilégiée) ;
+     ombre douce pour le détacher du fond sombre, sans cartouche. */
+  .plate{display:inline-flex;align-items:center;margin:14px 0 4px}
+  .plate img{display:block;height:30px;max-width:190px;width:auto;object-fit:contain;filter:drop-shadow(0 1px 2px rgba(0,0,0,.55))}
+  .breadcrumb{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+  .meta{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin-top:10px}
+  .chip{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:5px 12px;font-size:12.5px}
+  .chip.ver{border-color:#2b6b3e;background:#0e2a1a;color:#bff7cf}.chip.ver svg{width:13px;height:13px}
+  .dump{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin-top:10px;font-size:11.5px;color:var(--faint)}
+  .dump .hash{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:5px 10px;font-family:ui-monospace,Consolas,monospace;color:var(--dim);cursor:pointer}
+  .dump .hash:hover{border-color:var(--line2);color:var(--ink)}
+  .dump .hash b{color:var(--faint);font-family:"Segoe UI",system-ui,sans-serif;font-weight:700;letter-spacing:.04em}
+  .dump .hash .cp{color:var(--brand);font-size:12px}
+  .dump .hash.copied{border-color:var(--hill);color:var(--hill)}
+
+  .podium{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:26px 0 8px}
+  @media (max-width:640px){.podium{grid-template-columns:1fr}}
+  .pod .when{font-size:11px;color:var(--faint);margin-top:3px;font-variant-numeric:tabular-nums}
+  .pod{border:1px solid #8a6b00;border-radius:16px;padding:18px 16px;background:linear-gradient(180deg,#241d05,#141024);text-align:center;box-shadow:0 26px 60px -28px #ffcb0522,0 0 0 1px #ffcb0518 inset}
+  .pod .medal{font-size:38px;filter:drop-shadow(0 4px 14px #ffcb0555)}
+  .pod .who{margin-top:8px;font-weight:800;font-size:17px}
+  .pod .sc{margin-top:4px;font-family:ui-monospace,Consolas,monospace;font-weight:800;font-size:32px;color:var(--ring);font-variant-numeric:tabular-nums}
+  .pod .pl{font-size:11px;color:var(--faint);margin-top:2px}
+
+  .you{margin:20px 0 4px;display:flex;align-items:center;gap:14px;border:1px solid #2a5a8a;border-radius:14px;padding:13px 16px;background:linear-gradient(90deg,#123055,#0c1a3e 72%);flex-wrap:wrap}
+  .you:empty{display:none}
+  .you .rk{font-family:ui-monospace,Consolas,monospace;font-weight:900;font-size:22px;color:var(--brand);font-variant-numeric:tabular-nums}
+  .you .rk small{display:block;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);font-family:"Segoe UI",system-ui,sans-serif;font-weight:700}
+  .you .info{flex:1;min-width:180px}.you .info b{font-weight:800}.you .info div{font-size:12px;color:var(--dim)}
+  .you .cta{display:inline-flex;align-items:center;gap:7px;background:var(--brand);color:#fff;text-decoration:none;font-weight:700;font-size:12.5px;border-radius:10px;padding:8px 14px}
+  .you .cta:hover{filter:brightness(1.1)}
+  .you .alt{font-size:11px;color:var(--faint);margin-top:5px}.you .alt a{color:var(--dim)}
+
+  .list{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:linear-gradient(180deg,var(--panel2),var(--panel));margin-top:18px}
+  .list-h,.row{display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:center;padding:13px 18px}
+  .list-h{border-bottom:1px solid var(--line);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);font-weight:700}
+  .list-h .r3{text-align:right}
+  .row{border-top:1px solid #ffffff08}
+  a.row{color:inherit;text-decoration:none;transition:background .12s}
+  a.row:hover{background:#ffffff06}
+  .rank{font-weight:900;font-size:17px;color:var(--faint);font-variant-numeric:tabular-nums}
+  .who{display:flex;align-items:center;gap:10px;min-width:0}.flag{font-size:16px}.nm{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .nmwrap{display:flex;flex-direction:column;min-width:0}.when{font-size:11px;color:var(--faint);font-variant-numeric:tabular-nums}
+  /* Monde d'obtention + provenance salle (records station : nom + ville). */
+  .wico{font-size:13px;flex:none;opacity:.9}
+  .prov{font-size:11px;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  /* Barre de scope géographique : monde / pays / ville / salle (vue filtrée, rangs locaux). */
+  .scope{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:2px 0 12px}
+  .scope button,.scope select{font:inherit;font-size:12.5px;color:var(--dim);background:#ffffff08;border:1px solid var(--line);
+    border-radius:999px;padding:6px 12px;cursor:pointer;transition:background .12s,color .12s,border-color .12s}
+  .scope button:hover,.scope select:hover{background:#ffffff12}
+  /* La liste ouverte est dessinee par le systeme : sombre elle aussi, sinon gris sur blanc (2026-10-07). */
+  .scope select{color-scheme:dark}
+  .scope select option{background:#141826;color:#e8eaf6}
+  .scope button.on{background:var(--brand,#865DFF);color:#fff;border-color:transparent;font-weight:700}
+  .scope .scl{font-size:11px;color:var(--faint);letter-spacing:.12em;text-transform:uppercase;margin-right:2px}
+  .sc{text-align:right;font-family:ui-monospace,Consolas,monospace;font-weight:800;font-size:19px;font-variant-numeric:tabular-nums;color:var(--gold);text-shadow:0 0 18px #ffd24a30}
+  /* Fraîcheur du scellement : or=dernière génération scellée, argent/cuivre plus anciennes, orange=pas encore sur la blockchain. */
+  .sc.silver,.pod .sc.silver{color:var(--silver);text-shadow:none}
+  .sc.copper,.pod .sc.copper{color:var(--copper);text-shadow:none}
+  .sc.pending,.pod .sc.pending{color:var(--pending);text-shadow:none}
+  .sc.pending small{color:var(--pending);letter-spacing:.02em;text-transform:none;opacity:.9}
+  .sc small{display:block;font-size:9.5px;letter-spacing:.14em;color:var(--faint);text-transform:uppercase;font-family:"Segoe UI",system-ui,sans-serif;font-weight:700;margin-top:1px}
+  .empty{padding:26px 18px;text-align:center;color:var(--dim)}
+  .legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:16px;font-size:12px;color:var(--dim)}
+  .legend .k{display:inline-flex;align-items:center;gap:7px}.sw{width:22px;height:6px;border-radius:3px}
+  .sw.gold{background:var(--gold)}.sw.silver{background:var(--silver)}.sw.copper{background:var(--copper)}.sw.pend{background:var(--pending)}
+
+  .flow{margin-top:30px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  @media(max-width:640px){.flow{grid-template-columns:1fr 1fr}}
+  .step{border:1px solid var(--line);border-radius:12px;padding:12px 13px 14px;background:var(--panel)}
+  .step .n{font-size:10.5px;letter-spacing:.16em;color:var(--brand);font-weight:800;text-transform:uppercase}
+  .step h3{margin:7px 0 3px;font-size:13.5px}.step p{margin:0;font-size:12px;color:var(--dim);line-height:1.42}
+  .disclaimer{margin-top:22px;font-size:11.5px;color:var(--faint);border-top:1px solid var(--line);padding-top:14px}
+  .gen{font-family:ui-monospace,Consolas,monospace;font-size:10.5px;color:var(--faint);margin-top:8px}
+</style>
+</head><body>
+<div class="wrap">
+  <div class="topbar">
+    <span class="logo" translate="no">Nelfe<b>Play</b><span class="tag">records</span></span>
+    <div class="langs" role="group" aria-label="Langue">
+      <button aria-current="true" onclick="setLang('en',this)">EN</button><button onclick="setLang('fr',this)">FR</button>
+      <button onclick="setLang('es',this)">ES</button><button onclick="setLang('ja',this)">日本語</button>
+      <button onclick="setLang('zh',this)">中文</button><button onclick="setLang('ko',this)">한국어</button>
+    </div>
+  </div>
+  <div class="checker"></div>
+  <span class="plate" translate="no"><img src="/records/logos/arcade.svg" alt="" loading="lazy"></span>
+  <div class="breadcrumb" data-t="crumb">RECORDS CERTIFIÉS · Arcade</div>
+  <h1 translate="no"><b>Cabal</b></h1>
+  <div class="meta">
+    <span class="chip" data-t="ruleset">Règle : 1cc · sans continue</span>
+    <span class="chip" data-t="metric">Métrique : score</span>
+    <span class="chip ver"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-t="verified">Scores vérifiés</span></span>
+  </div>
+  <div class="dump" translate="no">
+    <span data-t="dumplbl">Empreinte du dump :</span>
+    <span class="hash" data-copy="107e49763d40fcb3d92a3e0fca9c0bca" onclick="cp(this)"><b>MD5</b> 107e49763d40fcb3d92a3e0fca9c0bca <span class="cp">⧉</span></span>
+    <span class="hash" data-copy="" onclick="cp(this)"><b>SHA-256</b>  <span class="cp">⧉</span></span>
+  </div>
+
+  <div class="podium" id="podium" translate="no"></div>
+  <div class="you" id="you"></div>
+  <div class="scope" id="scope" translate="no"></div>
+  <div class="list" translate="no"><div class="list-h"><div data-t="h_rank">Rang</div><div data-t="h_player">Joueur</div><div class="r3" data-t="h_score">Score</div></div><div id="rows"></div></div>
+
+  <div class="legend">
+    <span class="k"><span class="sw gold"></span><span data-t="l_gold">enregistré à l'instant</span></span>
+    <span class="k"><span class="sw silver"></span><span data-t="l_silver">enregistrement précédent</span></span>
+    <span class="k"><span class="sw copper"></span><span data-t="l_copper">encore avant</span></span>
+    <span class="k"><span class="sw pend"></span><span data-t="l_pend">en attente d'enregistrement blockchain</span></span>
+  </div>
+
+  <div class="flow">
+    <div class="step"><div class="n" data-t="s1n">01 · Mesure</div><h3 data-t="s1h">Surveillance de la RAM</h3><p data-t="s1p">Lecture RAM par le composant homologué ; score et checkpoints échantillonnés à la source.</p></div>
+    <div class="step"><div class="n" data-t="s2n">02 · Signature</div><h3 data-t="s2h">Sur la machine</h3><p data-t="s2p">Passeport de session signé ECDSA P-256, clé matérielle non exportable.</p></div>
+    <div class="step"><div class="n" data-t="s3n">03 · Vérification</div><h3 data-t="s3h">Côté serveur</h3><p data-t="s3p">Empreintes build/core/dump, monotonie de la trajectoire et fin de partie revérifiées.</p></div>
+    <div class="step"><div class="n" data-t="s4n">04 · Enregistrement</div><h3 data-t="s4h">Sur la blockchain</h3><p data-t="s4p">Empreinte du verdict horodatée sur la blockchain (OpenTimestamps) - antériorité prouvable, immuable.</p></div>
+  </div>
+  <p class="disclaimer" data-t="disc">Page statique générée - aucune requête serveur à la lecture. Seuls les scores au verdict « publié » y figurent.</p>
+  <p class="disclaimer" style="margin-top:6px"><a id="verifylink" href="https://nelfeplay.com/verify/" style="color:var(--brand);text-decoration:none"></a> &nbsp;·&nbsp; <a id="wikilink" href="https://nelfe80.github.io/NelfeScoringProtocol/" target="_blank" rel="noopener" style="color:var(--dim);text-decoration:none"></a></p>
+  <div class="gen" id="gen"></div>
+</div>
+
+<script>
+  // ===== DONNÉES (injectées par le générateur) =====
+  const G = {"system":"arcade","system_name":"Arcade","game":"cabal","ruleset":"1lc","total":162,"generated_at":"2027-01-02 16:45 UTC","refresh_min":15,"generation":null,"board":[{"rank":1,"score":272220,"label":"Ash","anonymous":false,"country":"FR","context":"home","venue":"","city":"Paris","tier":"copper","block":982068,"token":"71afd2a8-b442-4d73-87cb-79c36cc66cc1","at":"2026-12-28 20:53"},{"rank":2,"score":240710,"label":"CrazyYann","anonymous":false,"country":"FR","context":"home","venue":"","city":"Strasbourg","tier":"copper","block":982330,"token":"1d9c465f-2c6f-4e26-b636-17600fad6dfd","at":"2026-12-30 15:53"},{"rank":3,"score":182240,"label":"CrazyYann","anonymous":false,"country":"FR","context":"home","venue":"","city":"Strasbourg","tier":"copper","block":982330,"token":"705d6672-1427-4c0b-901a-4ed2223b1ec4","at":"2026-12-30 16:13"},{"rank":4,"score":167220,"label":"CrazyYann","anonymous":false,"country":"FR","context":"home","venue":"","city":"Strasbourg","tier":"copper","block":981853,"token":"5aec0e44-d073-4265-b92e-b9b49981bbd0","at":"2026-12-27 14:20"},{"rank":5,"score":158840,"label":"CrazyYann","anonymous":false,"country":"FR","context":"home","venue":"","city":"Strasbourg","tier":"copper","block":982330,"token":"40f565fb-525c-4fab-9e5b-7f7f9086fd38","at":"2026-12-30 16:01"},{"rank":6,"score":140930,"label":"Ash","anonymous":false,"country":"FR","context":"home","venue":"","city":"Paris","tier":"pending","block":null,"token":"5c78eadc-47cb-4539-9f50-42b0386b68c9","at":"2027-01-02 16:34"},{"rank":7,"score":138780,"label":"CrazyYann","anonymous":false,"country":"FR","context":"home","venue":"","city":"Strasbourg","tier":"copper","block":982330,"token":"ce10a5a5-a0c7-4bf0-9ddc-e4e03e74c12f","at":"2026-12-30 15:46"},{"rank":8,"score":135040,"label":"NeoGeoff","anonymous":false,"country":"FR","context":"home","venue":"","city":"Paris","tier":"copper","block":981738,"token":"68fadb84-fd0b-4493-9a37-64f6513b6d3e","at":"2026-12-26 20:30"},{"rank":9,"score":128810,"label":"CrazyYann","anonymous":false,"country":"FR","context":"home","venue":"","city":"Strasbourg","tier":"copper","block":982328,"token":"777b67b4-a334-48fd-b718-787cba7d98ce","at":"2026-12-30 15:39"},{"rank":10,"score":116120,"label":"Lorenzolamas","anonymous":false,"country":"FR","context":"home","venue":"","city":"Besançon","tier":"copper","block":981892,"token":"dc58da9f-5580-4d2b-a4f7-46f43c50e133","at":"2026-12-27 20:54"},{"rank":11,"score":114700,"label":"Ash","anonymous":false,"country":"FR","context":"home","venue":"","city":"Paris","tier":"copper","block":982068,"token":"d9dd60b1-681f-4ecf-9908-f770c67eb617","at":"2026-12-28 21:36"},{"rank":12,"score":107910,"label":"Ash","anonymous":false,"country":"FR","context":"home","venue":"","city":"Paris","tier":"copper","block":982649,"token":"a2fcd9fa-6cac-47b8-8efb-0b261193db9c","at":"2027-01-01 16:23"},{"rank":13,"score":106280,"label":"Ash","anonymous":false,"country":"FR","context":"home","venue":"","city":"Paris","tier":"copper","block":982056,"token":"ddb715fb-1b5d-40e4-a93c-c869c76195ec","at":"2026-12-28 18:42"},{"rank":14,"score":100380,"label":"Ash","anonymous":false,"country":"FR","context":"home","venue":"","city":"Paris","tier":"copper","block":982649,"token":"c999149c-bcad-4876-b01f-7814148e82e6","at":"2027-01-01 16:27"},{"rank":15,"score":93920,"label":"Ash","anonymous":false,"country":"FR","context":"home","venue":"","city":"Paris","tier":"copper","block":982074,"token":"0ec94046-afb6-4c58-9454-e81f03829011","at":"2026-12-28 22:24"},{"rank":16,"score":93700,"label":"Lorenzolamas","anonymous":false,"country":"FR","context":"home","venue":"","city":"Besançon","tier":"copper","block":981890,"token":"191109eb-fad4-4af3-b656-f7bca7ac287a","at":"2026-12-27 19:55"},{"rank":17,"score":89920,"label":"CrazyYann","anonymous":false,"country":"FR","context":"home","venue":"","city":"Strasbourg","tier":"copper","block":981844,"token":"83e8627f-44b7-4d72-bc14-a0185e541802","at":"2026-12-27 13:38"},{"rank":18,"score":88850,"label":"Lorenzolamas","anonymous":false,"country":"FR","context":"home","venue":"","city":"Besançon","tier":"copper","block":981890,"token":"9448529a-6e2d-4edd-a9bc-ec5f8de59663","at":"2026-12-27 20:13"},{"rank":19,"score":87260,"label":"NeoGeoff","anonymous":false,"country":"FR","context":"home","venue":"","city":"Paris","tier":"copper","block":981729,"token":"e3552200-42c1-4d7f-9a19-5a48fca28958","at":"2026-12-26 18:55"},{"rank":20,"score":83390,"label":"Ash","anonymous":false,"country":"FR","context":"home","venue":"","city":"Paris","tier":"copper","block":982074,"token":"a0e15c14-62bf-4251-94bb-d4fa1322a4ab","at":"2026-12-28 21:50"},{"rank":21,"score":80290,"label":"Ash","anonymous":false,"country":"FR","context":"home","venue":"","city":"Paris","tier":"copper","block":982649,"token":"fd838a54-60d1-42f1-b270-d11fc422d708","at":"2027-01-01 16:17"},{"rank":22,"score":78360,"label":"CrazyYann","anonymous":false,"country":"FR","context":"home","venue":"","city":"Strasbourg","tier":"copper","block":981853,"token":"c019a8fc-66a9-47e9-ac84-b9785530dc95","at":"2026-12-27 13:43"},{"rank":23,"score":77090,"label":"Lorenzolamas","anonymous":false,"country":"FR","context":"home","venue":"","city":"Besançon","tier":"copper","block":981890,"token":"7bf12dbe-6240-441a-a17b-38aed6120a12","at":"2026-12-27 19:52"},{"rank":24,"score":72140,"label":"Lorenzolamas","anonymous":false,"country":"FR","context":"home","venue":"","city":"Besançon","tier":"copper","block":981890,"token":"e7f658b8-6be8-4717-926c-47f94f36aee1","at":"2026-12-27 20:23"},{"rank":25,"score":71530,"label":"Ash","anonymous":false,"country":"FR","context":"home","venue":"","city":"Paris","tier":"copper","block":982078,"token":"bac4389a-be74-4709-941d-cf7612e70613","at":"2026-12-28 22:46"},{"rank":26,"score":70200,"label":"CrazyYann","anonymous":false,"country":"FR","context":"home","venue":"","city":"Strasbourg","tier":"copper","block":982330,"token":"4c9355a7-9252-4d90-937c-c13922443e0e","at":"2026-12-30 16:03"},{"rank":27,"score":69110,"label":"Ash","anonymous":false,"country":"FR","context":"home","venue":"","city":"Paris","tier":"copper","block":982050,"token":"96450be9-16f7-4ce6-972b-40093060ad35","at":"2026-12-28 18:21"},{"rank":28,"score":68710,"label":"CrazyYann","anonymous":false,"country":"FR","context":"home","venue":"","city":"Strasbourg","tier":"copper","block":981853,"token":"e1c42747-9092-4d0d-856d-e1e75536c37f","at":"2026-12-27 14:01"},{"rank":29,"score":68300,"label":"Lorenzolamas","anonymous":false,"country":"FR","context":"home","venue":"","city":"Besançon","tier":"copper","block":981890,"token":"f2b84c97-87b1-4783-a649-c13459c6377c","at":"2026-12-27 20:21"},{"rank":30,"score":67800,"label":"NeoGeoff","anonymous":false,"country":"FR","context":"home","venue":"","city":"Paris","tier":"copper","block":981609,"token":"a3a51401-1c82-43c1-998d-21a3ec8b69a5","at":"2026-12-25 22:20"},{"rank":31,"score":63370,"label":"Lorenzolamas","anonymous":false,"country":"FR","context":"home","venue":"","city":"Besançon","tier":"copper","block":981890,"token":"3367880e-8799-498d-b910-2e418865fb84","at":"2026-12-27 20:02"},{"rank":32,"score":62670,"label":"Lorenzolamas","anonymous":false,"country":"FR","context":"home","venue":"","city":"Besançon","tier":"copper","block":982056,"token":"b9a675ed-e6fb-44bf-85ca-a5dbcd542d07","at":"2026-12-28 18:50"},{"rank":33,"score":62370,"label":"CrazyYann","anonymous":false,"country":"FR","context":"home","venue":"","city":"Strasbourg","tier":"copper","block":981853,"token":"099028e1-2a77-4f66-8c9b-7a0e1c5f7217","at":"2026-12-27 14:03"},{"rank":34,"score":62090,"label":"CrazyYann","anonymous":false,"country":"FR","context":"home","venue":"","city":"Strasbourg","tier":"copper","block":982328,"token":"49c15d5b-4a81-4896-a360-ab6f01c5f2a3","at":"2026-12-30 15:30"},{"rank":35,"score":61990,"label":"Ash","anonymous":false,"country":"FR","context":"home","venue":"","city":"Paris","tier":"copper","block":982074,"token":"caea01c3-5119-49fe-86b4-31dee90fa030","at":"2026-12-28 21:44"},{"rank":36,"score":61070,"label":"NeoGeoff","anonymous":false,"country":"FR","context":"home","venue":"","city":"Paris","tier":"copper","block":982224,"token":"ac4e9ebd-3d4f-4faa-b575-e5318468d8c6","at":"2026-12-29 23:22"},{"rank":37,"score":58610,"label":"Ash","anonymous":false,"country":"FR","context":"home","venue":"","city":"Paris","tier":"pending","block":null,"token":"6a06a27a-4851-48c6-940d-0bc8bfd70916","at":"2027-01-02 16:35"},{"rank":38,"score":58580,"label":"Lorenzolamas","anonymous":false,"country":"FR","context":"home","venue":"","city":"Besançon","tier":"copper","block":981892,"token":"43caf84c-0632-42bf-89a1-9c705640e747","at":"2026-12-27 20:47"},{"rank":39,"score":56280,"label":"CrazyYann","anonymous":false,"country":"FR","context":"home","venue":"","city":"Strasbourg","tier":"copper","block":981853,"token":"7cc56729-a34c-4fe3-b21b-73959ea1e5f9","at":"2026-12-27 14:05"},{"rank":40,"score":55700,"label":"Lorenzolamas","anonymous":false,"country":"FR","context":"home","venue":"","city":"Besançon","tier":"copper","block":981892,"token":"2f89eb2f-455f-4afc-b683-eb1fbfb83f81","at":"2026-12-27 20:51"},{"rank":41,"score":53030,"label":"CrazyYann","anonymous":false,"country":"FR","context":"home","venue":"","city":"Strasbourg","tier":"copper","block":981853,"token":"8e47c803-eedb-49da-8bff-dc48d8824a67","at":"2026-12-27 14:12"},{"rank":42,"score":51790,"label":"CrazyYann","anonymous":false,"country":"FR","context":"home","venue":"","city":"Strasbourg","tier":"copper","block":981844,"token":"b1ba8b23-c1df-44d0-811c-033771b02349","at":"2026-12-27 13:35"},{"rank":43,"score":50100,"label":"Lorenzolamas","anonymous":false,"country":"FR","context":"home","venue":"","city":"Besançon","tier":"copper","block":981892,"token":"9810f5de-c217-461e-b2fe-3c8355d8c86f","at":"2026-12-27 20:45"},{"rank":44,"score":48160,"label":"NeoGeoff","anonymous":false,"country":"FR","context":"home","venue":"","city":"Paris","tier":"copper","block":981584,"token":"36989d94-ca23-40d2-a166-16a7ce577436","at":"2026-12-25 17:39"},{"rank":45,"score":47770,"label":"CrazyYann","anonymous":false,"country":"FR","context":"home","venue":"","city":"Strasbourg","tier":"copper","block":982330,"token":"ee63055a-22d2-4ef5-baef-7f4ed99353fa","at":"2026-12-30 16:05"},{"rank":46,"score":47630,"label":"Lorenzolamas","anonymous":false,"country":"FR","context":"home","venue":"","city":"Besançon","tier":"copper","block":981890,"token":"4b440ea0-e730-4dfe-86eb-810611a4b6b6","at":"2026-12-27 20:25"},{"rank":47,"score":46440,"label":"Lorenzolamas","anonymous":false,"country":"FR","context":"home","venue":"","city":"Besançon","tier":"copper","block":981890,"token":"3f5b0319-3b06-44ae-aeed-6951f839ba89","at":"2026-12-27 20:04"},{"rank":48,"score":44750,"label":"NeoGeoff","anonymous":false,"country":"FR","context":"home","venue":"","city":"Paris","tier":"copper","block":981738,"token":"9943a62e-84c9-48b2-8be9-0ad242df7586","at":"2026-12-26 20:25"},{"rank":49,"score":44660,"label":"NeoGeoff","anonymous":false,"country":"FR","context":"home","venue":"","city":"Paris","tier":"copper","block":981609,"token":"a5d68b5f-8894-4cde-9de6-ca564203fdb8","at":"2026-12-25 21:55"},{"rank":50,"score":42880,"label":"Lorenzolamas","anonymous":false,"country":"FR","context":"home","venue":"","city":"Besançon","tier":"copper","block":981890,"token":"968ba40f-7951-440d-8137-c15d622f9cd4","at":"2026-12-27 20:06"},{"rank":51,"score":42790,"label":"NeoGeoff","anonymous":false,"country":"FR","context":"home","venue":"","city":"Paris","tier":"copper","block":981609,"token":"37d9005c-678e-4da1-86a2-95b2740d8776","at":"2026-12-25 21:45"},{"rank":52,"score":42540,"label":"Ash","anonymous":false,"country":"FR","context":"home","venue":"","city":"Paris","tier":"copper","block":982068,"token":"d1c693f7-156b-44e2-b8f4-3447eb546b5f","at":"2026-12-28 20:56"},{"rank":53,"score":41900,"label":"Lorenzolamas","anonymous":false,"country":"FR","context":"home","venue":"","city":"Besançon","tier":"copper","block":981890,"token":"873ca577-7f24-4c4b-b5a0-86fa99f3e48e","at":"2026-12-27 20:33"},{"rank":54,"score":40380,"label":"CrazyYann","anonymous":false,"country":"FR","context":"home","venue":"","city":"Strasbourg","tier":"copper","block":982330,"token":"5dd889b3-722f-4279-b177-6936772642b7","at":"2026-12-30 16:04"},{"rank":55,"score":39790,"label":"NeoGeoff","anonymous":false,"country":"FR","context":"home","venue":"","city":"Paris","tier":"copper","block":982211,"token":"722169ea-aee7-4cc3-ad9d-cf71cc38ecca","at":"2026-12-29 20:10"},{"rank":56,"score":39390,"label":"Ash","anonymous":false,"country":"FR","context":"home","venue":"","city":"Paris","tier":"copper","block":982068,"token":"1955e5f5-2427-41bd-9e0a-6323bb04b202","at":"2026-12-28 21:39"},{"rank":57,"score":38470,"label":"Lorenzolamas","anonymous":false,"country":"FR","context":"home","venue":"","city":"Besançon","tier":"copper","block":981890,"token":"8a67fc6a-c6a3-4e5a-8a3e-80459e9bcf63","at":"2026-12-27 20:38"},{"rank":58,"score":37530,"label":"Lorenzolamas","anonymous":false,"country":"FR","context":"home","venue":"","city":"Besançon","tier":"copper","block":981890,"token":"4d7bb1d2-1fb9-4cbb-95ff-e58f9105d28b","at":"2026-12-27 20:38"},{"rank":59,"score":36690,"label":"NeoGeoff","anonymous":false,"country":"FR","context":"home","venue":"","city":"Paris","tier":"copper","block":981609,"token":"f5f402a2-eff9-4108-81a2-6a2d45e95374","at":"2026-12-25 22:00"},{"rank":60,"score":36080,"label":"Lorenzolamas","anonymous":false,"country":"FR","context":"home","venue":"","city":"Besançon","tier":"copper","block":982056,"token":"57f000b0-119b-480e-9756-88c0ab7b9fed","at":"2026-12-28 18:48"},{"rank":61,"score":34780,"label":"CrazyYann","anonymous":false,"country":"FR","context":"home","venue":"","city":"Strasbourg","tier":"copper","block":982328,"token":"d23450e3-b720-4fce-849e-83e8cd1ccaf9","at":"2026-12-30 15:26"},{"rank":62,"score":34750,"label":"Lorenzolamas","anonymous":false,"country":"FR","context":"home","venue":"","city":"Besançon","tier":"copper","block":982056,"token":"719d0939-7688-433a-954a-67f9649ac8b5","at":"2026-12-28 18:43"},{"rank":63,"score":34710,"label":"NeoGeoff","anonymous":false,"country":"FR","context":"home","venue":"","city":"Paris","tier":"copper","block":981584,"token":"49af30c9-bbe0-4560-9499-a0c5716e1e76","at":"2026-12-25 17:15"},{"rank":64,"score":34370,"label":"CrazyYann","anonymous":false,"country":"FR","context":"home","venue":"","city":"Strasbourg","tier":"copper","block":982330,"token":"fa7b95af-91fe-40f7-bf84-85b069ba2434","at":"2026-12-30 15:54"},{"rank":65,"score":34290,"label":"NeoGeoff","anonymous":false,"country":"FR","context":"home","venue":"","city":"Paris","tier":"copper","block":981609,"token":"f766f4ef-9748-4b3f-8900-d897c45c742c","at":"2026-12-25 22:09"},{"rank":66,"score":33790,"label":"Lorenzolamas","anonymous":false,"country":"FR","context":"home","venue":"","city":"Besançon","tier":"copper","block":982056,"token":"e55592aa-53f7-40aa-997a-2a29a0dbc634","at":"2026-12-28 18:44"},{"rank":67,"score":33300,"label":"Lorenzolamas","anonymous":false,"country":"FR","context":"home","venue":"","city":"Besançon","tier":"copper","block":981890,"token":"fb8d9e1d-d9c3-459f-b9b7-8ae82a112861","at":"2026-12-27 20:39"},{"rank":68,"score":32680,"label":"NeoGeoff","anonymous":false,"country":"FR","context":"home","venue":"","city":"Paris","tier":"copper","block":982211,"token":"c9e9e342-9490-412d-bc0c-79756dfa93d6","at":"2026-12-29 20:12"},{"rank":69,"score":32640,"label":"Lorenzolamas","anonymous":false,"country":"FR","context":"home","venue":"","city":"Besançon","tier":"copper","block":981892,"token":"006b1072-6e7d-4f17-9016-df78dc2afbea","at":"2026-12-27 20:48"},{"rank":70,"score":31400,"label":"CrazyYann","anonymous":false,"country":"FR","context":"home","venue":"","city":"Strasbourg","tier":"copper","block":981853,"token":"6489adb7-f2a8-4d85-898f-0481370db74c","at":"2026-12-27 14:04"},{"rank":71,"score":31400,"label":"Lorenzolamas","anonymous":false,"country":"FR","context":"home","venue":"","city":"Besançon","tier":"copper","block":981890,"token":"b0b8ebe6-dc55-4fbd-9fed-24bf5a25f364","at":"2026-12-27 20:40"},{"rank":72,"score":31080,"label":"Lorenzolamas","anonymous":false,"country":"FR","context":"home","venue":"","city":"Besançon","tier":"copper","block":981890,"token":"911c9975-5960-4f30-b387-715d61c47530","at":"2026-12-27 20:36"},{"rank":73,"score":31010,"label":"Lorenzolamas","anonymous":false,"country":"FR","context":"home","venue":"","city":"Besançon","tier":"copper","block":981890,"token":"5a26b489-abf5-45e9-bad1-77199a3179ed","at":"2026-12-27 19:58"},{"rank":74,"score":30840,"label":"NeoGeoff","anonymous":false,"country":"FR","context":"home","venue":"","city":"Paris","tier":"copper","block":981609,"token":"4b40237d-b455-46ea-b022-dd5e8202038b","at":"2026-12-25 22:26"},{"rank":75,"score":30820,"label":"NeoGeoff","anonymous":false,"country":"FR","context":"home","venue":"","city":"Paris","tier":"copper","block":981729,"token":"e16c3701-0405-47a7-9425-e7b26170a26f","at":"2026-12-26 19:13"},{"rank":76,"score":29920,"label":"Lorenzolamas","anonymous":false,"country":"FR","context":"home","venue":"","city":"Besançon","tier":"copper","block":981890,"token":"c09eaf3e-a745-492c-bc44-f8f7cd22db33","at":"2026-12-27 20:37"},{"rank":77,"score":29750,"label":"Lorenzolamas","anonymous":false,"country":"FR","context":"home","venue":"","city":"Besançon","tier":"copper","block":981890,"token":"1dd6a6b1-f54e-45ef-8f80-5156d987c365","at":"2026-12-27 20:30"},{"rank":78,"score":29330,"label":"CrazyYann","anonymous":false,"country":"FR","context":"home","venue":"","city":"Strasbourg","tier":"copper","block":982330,"token":"f48a1d75-677e-42df-bddd-0a9c6ece1552","at":"2026-12-30 15:55"},{"rank":79,"score":28700,"label":"speedbull","anonymous":false,"country":"FR","context":"home","venue":"","city":"Brest","tier":"copper","block":981729,"token":"f3a56da2-387f-412e-aa2a-63e6900cf89f","at":"2026-12-26 19:31"},{"rank":80,"score":28490,"label":"Ash","anonymous":false,"country":"FR","context":"home","venue":"","city":"Paris","tier":"pending","block":null,"token":"95ac619e-7463-4eb6-b07c-9f762c9dbf9b","at":"2027-01-02 16:37"},{"rank":81,"score":28430,"label":"NeoGeoff","anonymous":false,"country":"FR","context":"home","venue":"","city":"Paris","tier":"copper","block":981609,"token":"da48ae33-db4b-49d1-83f7-3276e13aa453","at":"2026-12-25 21:42"},{"rank":82,"score":28140,"label":"NeoGeoff","anonymous":false,"country":"FR","context":"home","venue":"","city":"Paris","tier":"copper","block":981609,"token":"aeefde91-b19a-41d9-a595-ff91ec9033dc","at":"2026-12-25 21:47"},{"rank":83,"score":26720,"label":"Lorenzolamas","anonymous":false,"country":"FR","context":"home","venue":"","city":"Besançon","tier":"copper","block":981890,"token":"29a66c2f-1ac4-43da-bbb4-771768ab8bd1","at":"2026-12-27 19:49"},{"rank":84,"score":25820,"label":"NeoGeoff","anonymous":false,"country":"FR","context":"home","venue":"","city":"Paris","tier":"copper","block":981591,"token":"5acf8b2f-fda3-48d5-b01d-bc493c57fe1d","at":"2026-12-25 17:44"},{"rank":85,"score":25110,"label":"NeoGeoff","anonymous":false,"country":"FR","context":"home","venue":"","city":"Paris","tier":"copper","block":981729,"token":"7b0d717a-f84a-48d5-b446-7585d32c3e56","at":"2026-12-26 19:11"},{"rank":86,"score":24930,"label":"NeoGeoff","anonymous":false,"country":"FR","context":"home","venue":"","city":"Paris","tier":"copper","block":981609,"token":"2cb05bd4-76d5-461d-a708-29e795ec39c4","at":"2026-12-25 21:51"},{"rank":87,"score":24390,"label":"Lorenzolamas","anonymous":false,"country":"FR","context":"home","venue":"","city":"Besançon","tier":"copper","block":981890,"token":"a065625e-9006-40a6-8e36-9e6b801c4076","at":"2026-12-27 19:45"},{"rank":88,"score":23540,"label":"NeoGeoff","anonymous":false,"country":"FR","context":"home","venue":"","city":"Paris","tier":"copper","block":981593,"token":"87e1c483-c83c-47af-b824-7b2e4178248c","at":"2026-12-25 19:11"},{"rank":89,"score":22860,"label":"Lorenzolamas","anonymous":false,"country":"FR","context":"home","venue":"","city":"Besançon","tier":"copper","block":981890,"token":"e4f15c08-7b86-466b-9b8a-8b835a694f21","at":"2026-12-27 20:18"},{"rank":90,"score":22640,"label":"Lorenzolamas","anonymous":false,"country":"FR","context":"home","venue":"","city":"Besançon","tier":"copper","block":981890,"token":"7ab8382b-511f-4b2c-a416-22753690fe5b","at":"2026-12-27 20:15"},{"rank":91,"score":22310,"label":"Lorenzolamas","anonymous":false,"country":"FR","context":"home","venue":"","city":"Besançon","tier":"copper","block":982056,"token":"fb14189c-357b-4ab3-81d0-ffa368f87412","at":"2026-12-28 18:48"},{"rank":92,"score":21990,"label":"NeoGeoff","anonymous":false,"country":"FR","context":"home","venue":"","city":"Paris","tier":"copper","block":981609,"token":"fa3022e1-bd60-4bd8-bcc9-e65db194a998","at":"2026-12-25 22:17"},{"rank":93,"score":21770,"label":"Old AF Gamer","anonymous":false,"country":"CA","context":"home","venue":"","city":"Calgary","tier":"copper","block":982027,"token":"1adb55f8-54b9-498d-a050-f5a786211806","at":"2026-12-28 15:25"},{"rank":94,"score":21310,"label":"NeoGeoff","anonymous":false,"country":"FR","context":"home","venue":"","city":"Paris","tier":"copper","block":981609,"token":"d05dd3cf-54aa-4cfd-9d29-d3bd4fda55ba","at":"2026-12-25 22:06"},{"rank":95,"score":21270,"label":"Lorenzolamas","anonymous":false,"country":"FR","context":"home","venue":"","city":"Besançon","tier":"copper","block":981890,"token":"ae3e176c-a5a1-403b-8c1f-4da4ad89f448","at":"2026-12-27 19:47"},{"rank":96,"score":20500,"label":"CrazyYann","anonymous":false,"country":"FR","context":"home","venue":"","city":"Strasbourg","tier":"copper","block":982328,"token":"bf666556-8d76-4c00-9dd3-311ac2586246","at":"2026-12-30 15:42"},{"rank":97,"score":20250,"label":"Lorenzolamas","anonymous":false,"country":"FR","context":"home","venue":"","city":"Besançon","tier":"copper","block":981890,"token":"441bb169-c7f7-4c67-af48-1554e4808739","at":"2026-12-27 20:10"},{"rank":98,"score":19990,"label":"Lorenzolamas","anonymous":false,"country":"FR","context":"home","venue":"","city":"Besançon","tier":"copper","block":981890,"token":"0a81eb5e-b513-43a5-9c09-3962ed947519","at":"2026-12-27 20:24"},{"rank":99,"score":19850,"label":"Lorenzolamas","anonymous":false,"country":"FR","context":"home","venue":"","city":"Besançon","tier":"copper","block":982056,"token":"e7e2a9ec-8d26-48d1-866a-adaaa6a16746","at":"2026-12-28 18:45"},{"rank":100,"score":19100,"label":"NeoGeoff","anonymous":false,"country":"FR","context":"home","venue":"","city":"Paris","tier":"copper","block":981584,"token":"7c35f3e6-7215-4e46-a354-bf4611e69c1b","at":"2026-12-25 17:17"},{"rank":101,"score":18900,"label":"Lorenzolamas","anonymous":false,"country":"FR","context":"home","venue":"","city":"Besançon","tier":"copper","block":981890,"token":"2d3ff5f1-eda5-466f-a369-4ad6d384b5ad","at":"2026-12-27 20:24"},{"rank":102,"score":17490,"label":"Lorenzolamas","anonymous":false,"country":"FR","context":"home","venue":"","city":"Besançon","tier":"copper","block":982056,"token":"3cc0a36f-d97e-418d-bcdf-34089dd04147","at":"2026-12-28 18:46"},{"rank":103,"score":17200,"label":"NeoGeoff","anonymous":false,"country":"FR","context":"home","venue":"","city":"Paris","tier":"copper","block":982210,"token":"c752ce23-6dd8-4a6a-856a-55e617e0699e","at":"2026-12-29 18:46"},{"rank":104,"score":16670,"label":"Lorenzolamas","anonymous":false,"country":"FR","context":"home","venue":"","city":"Besançon","tier":"copper","block":981890,"token":"447746c5-b1c9-4e68-bd67-b690cd44a3ed","at":"2026-12-27 20:30"},{"rank":105,"score":16380,"label":"NeoGeoff","anonymous":false,"country":"FR","context":"home","venue":"","city":"Paris","tier":"copper","block":981584,"token":"e4d78af6-c92d-41ea-a62b-16187f60be6c","at":"2026-12-25 17:36"},{"rank":106,"score":15140,"label":"Lorenzolamas","anonymous":false,"country":"FR","context":"home","venue":"","city":"Besançon","tier":"copper","block":981892,"token":"4eae9c43-ba85-4892-a72d-b059c9d0e66d","at":"2026-12-27 20:55"},{"rank":107,"score":14120,"label":"CrazyYann","anonymous":false,"country":"FR","context":"home","venue":"","city":"Strasbourg","tier":"copper","block":981844,"token":"aa59ddab-3051-4001-94e9-367e49eed2f2","at":"2026-12-27 13:25"},{"rank":108,"score":13730,"label":"Lorenzolamas","anonymous":false,"country":"FR","context":"home","venue":"","city":"Besançon","tier":"copper","block":981890,"token":"9df5bcaa-ced6-41e2-9666-aae0fca258ec","at":"2026-12-27 20:11"},{"rank":109,"score":13500,"label":"Lorenzolamas","anonymous":false,"country":"FR","context":"home","venue":"","city":"Besançon","tier":"copper","block":981890,"token":"e4e533ed-626a-4976-9db8-2d144eb0dd81","at":"2026-12-27 20:11"},{"rank":110,"score":13350,"label":"NeoGeoff","anonymous":false,"country":"FR","context":"home","venue":"","city":"Paris","tier":"copper","block":982211,"token":"fa6ce91b-a270-4ab6-b387-7e72ea2038e3","at":"2026-12-29 20:14"},{"rank":111,"score":13280,"label":"NeoGeoff","anonymous":false,"country":"FR","context":"home","venue":"","city":"Paris","tier":"copper","block":981729,"token":"ac9d4c08-5563-4016-8994-5cb24f59c8a5","at":"2026-12-26 19:04"},{"rank":112,"score":13060,"label":"CrazyYann","anonymous":false,"country":"FR","context":"home","venue":"","city":"Strasbourg","tier":"copper","block":981844,"token":"db112cc6-8568-4cd9-8d55-f8c8ebfafed2","at":"2026-12-27 13:32"},{"rank":113,"score":12620,"label":"NeoGeoff","anonymous":false,"country":"FR","context":"home","venue":"","city":"Paris","tier":"copper","block":981609,"token":"51b046ea-58eb-430d-b60f-3fb261c5a8d3","at":"2026-12-25 21:39"},{"rank":114,"score":12240,"label":"NeoGeoff","anonymous":false,"country":"FR","context":"home","venue":"","city":"Paris","tier":"copper","block":981729,"token":"2b323227-eab3-481b-bab1-f4c72c169e9f","at":"2026-12-26 18:58"},{"rank":115,"score":12010,"label":"NeoGeoff","anonymous":false,"country":"FR","context":"home","venue":"","city":"Paris","tier":"copper","block":981609,"token":"c1d97b03-aeac-4a40-95ac-6eb7846a0046","at":"2026-12-25 21:58"},{"rank":116,"score":11880,"label":"CrazyYann","anonymous":false,"country":"FR","context":"home","venue":"","city":"Strasbourg","tier":"copper","block":982330,"token":"2475d192-3b1e-4949-bfa4-122aad06b2a0","at":"2026-12-30 16:06"},{"rank":117,"score":11640,"label":"NeoGeoff","anonymous":false,"country":"FR","context":"home","venue":"","city":"Paris","tier":"copper","block":981609,"token":"a3b6fbc2-6f42-43ca-86ea-4099cab8f0be","at":"2026-12-25 21:43"},{"rank":118,"score":11590,"label":"NeoGeoff","anonymous":false,"country":"FR","context":"home","venue":"","city":"Paris","tier":"copper","block":981738,"token":"eb45ff1f-1000-4380-9ee1-363e04efe864","at":"2026-12-26 20:22"},{"rank":119,"score":11020,"label":"speedbull","anonymous":false,"country":"FR","context":"home","venue":"","city":"Brest","tier":"copper","block":981764,"token":"293ec005-0e17-4428-a413-91ce6fc8cdc0","at":"2026-12-26 23:42"},{"rank":120,"score":10210,"label":"Ash","anonymous":false,"country":"FR","context":"home","venue":"","city":"Paris","tier":"copper","block":982068,"token":"4e29cd00-846f-41d7-b70b-7862aedd6c7c","at":"2026-12-28 20:57"},{"rank":121,"score":10070,"label":"Ash","anonymous":false,"country":"FR","context":"home","venue":"","city":"Paris","tier":"copper","block":982068,"token":"88d7f8f0-f4e6-4f59-a633-4a996276e709","at":"2026-12-28 21:40"},{"rank":122,"score":9640,"label":"Old AF Gamer","anonymous":false,"country":"CA","context":"home","venue":"","city":"Calgary","tier":"copper","block":982027,"token":"e48f1455-69e7-4a1b-921d-ab6a56347e4d","at":"2026-12-28 15:35"},{"rank":123,"score":9070,"label":"CrazyYann","anonymous":false,"country":"FR","context":"home","venue":"","city":"Strasbourg","tier":"copper","block":982328,"token":"c2eb978e-4f26-4cfc-a49c-1b983ce6d064","at":"2026-12-30 15:27"},{"rank":124,"score":7630,"label":"Lorenzolamas","anonymous":false,"country":"FR","context":"home","venue":"","city":"Besançon","tier":"copper","block":982056,"token":"402ffc9b-1ffc-4a3c-844f-3ad954723a0c","at":"2026-12-28 18:51"},{"rank":125,"score":6700,"label":"Lorenzolamas","anonymous":false,"country":"FR","context":"home","venue":"","city":"Besançon","tier":"copper","block":982056,"token":"e8a371d5-61b7-49a3-8abe-66369fc81705","at":"2026-12-28 18:47"},{"rank":126,"score":6680,"label":"Lorenzolamas","anonymous":false,"country":"FR","context":"home","venue":"","city":"Besançon","tier":"copper","block":981890,"token":"196819dd-cbac-4b91-b2bb-f50887331d37","at":"2026-12-27 19:42"},{"rank":127,"score":6160,"label":"Lorenzolamas","anonymous":false,"country":"FR","context":"home","venue":"","city":"Besançon","tier":"copper","block":981892,"token":"3ac239b8-a507-4137-8e59-7fa295dad75c","at":"2026-12-27 20:52"},{"rank":128,"score":5980,"label":"Ash","anonymous":false,"country":"FR","context":"home","venue":"","city":"Paris","tier":"copper","block":982068,"token":"b8e87226-2a8f-48d0-9dae-871e6d6c174f","at":"2026-12-28 21:41"},{"rank":129,"score":5970,"label":"Ash","anonymous":false,"country":"FR","context":"home","venue":"","city":"Paris","tier":"copper","block":982068,"token":"25e88695-9b8a-4efa-ba55-2da43482ebd9","at":"2026-12-28 20:54"},{"rank":130,"score":5850,"label":"CrazyYann","anonymous":false,"country":"FR","context":"home","venue":"","city":"Strasbourg","tier":"copper","block":981853,"token":"b6aabd6c-b981-4e94-bf88-3e70c5ba2131","at":"2026-12-27 13:58"},{"rank":131,"score":5660,"label":"CrazyYann","anonymous":false,"country":"FR","context":"home","venue":"","city":"Strasbourg","tier":"copper","block":982328,"token":"73f8f9d4-ec31-41c7-ac2d-24a7b2bec166","at":"2026-12-30 15:40"},{"rank":132,"score":5140,"label":"Lorenzolamas","anonymous":false,"country":"FR","context":"home","venue":"","city":"Besançon","tier":"copper","block":981882,"token":"e8d91f5a-a8b4-4e1a-9f37-7274908e403d","at":"2026-12-27 19:33"},{"rank":133,"score":5110,"label":"Ash","anonymous":false,"country":"FR","context":"home","venue":"","city":"Paris","tier":"copper","block":982068,"token":"cef33aa2-dbaf-47ee-8f8a-ed5971ee5a4a","at":"2026-12-28 20:47"},{"rank":134,"score":4930,"label":"CrazyYann","anonymous":false,"country":"FR","context":"home","venue":"","city":"Strasbourg","tier":"copper","block":982328,"token":"fe37f289-5d97-496d-864e-317d888f96ae","at":"2026-12-30 15:25"},{"rank":135,"score":4790,"label":"NeoGeoff","anonymous":false,"country":"FR","context":"home","venue":"","city":"Paris","tier":"copper","block":982211,"token":"81fad9d2-078d-4c4a-a32d-b45c90ce488c","at":"2026-12-29 20:08"},{"rank":136,"score":4380,"label":"Ash","anonymous":false,"country":"FR","context":"home","venue":"","city":"Paris","tier":"pending","block":null,"token":"8f57418a-160b-4d27-9bce-24e8b100d79c","at":"2027-01-02 16:27"},{"rank":137,"score":4200,"label":"Lorenzolamas","anonymous":false,"country":"FR","context":"home","venue":"","city":"Besançon","tier":"copper","block":981882,"token":"0e86e021-8eef-4e00-99c0-338af14ced9c","at":"2026-12-27 19:31"},{"rank":138,"score":4070,"label":"NeoGeoff","anonymous":false,"country":"FR","context":"home","venue":"","city":"Paris","tier":"copper","block":982224,"token":"3b80cff7-1ed2-4fe7-85c9-8c220e991568","at":"2026-12-29 23:18"},{"rank":139,"score":3810,"label":"Lorenzolamas","anonymous":false,"country":"FR","context":"home","venue":"","city":"Besançon","tier":"copper","block":981890,"token":"b079bb8b-b01d-4a7f-a672-3922f072faa2","at":"2026-12-27 19:45"},{"rank":140,"score":3660,"label":"CrazyYann","anonymous":false,"country":"FR","context":"home","venue":"","city":"Strasbourg","tier":"copper","block":981853,"token":"25a4095c-91b9-4c55-9a16-c9175705bed6","at":"2026-12-27 14:13"},{"rank":141,"score":3590,"label":"Lorenzolamas","anonymous":false,"country":"FR","context":"home","venue":"","city":"Besançon","tier":"copper","block":981882,"token":"d8decbca-0cbc-48d4-ae4b-d27e6d1b2903","at":"2026-12-27 19:40"},{"rank":142,"score":2990,"label":"Lorenzolamas","anonymous":false,"country":"FR","context":"home","venue":"","city":"Besançon","tier":"copper","block":982056,"token":"26cba4d3-0632-4b00-8831-fafa7e2d7519","at":"2026-12-28 18:46"},{"rank":143,"score":2900,"label":"NeoGeoff","anonymous":false,"country":"FR","context":"home","venue":"","city":"Paris","tier":"copper","block":982211,"token":"7a7cdaf5-ab26-4dba-ae54-5efdfa7cd693","at":"2026-12-29 20:09"},{"rank":144,"score":2890,"label":"CrazyYann","anonymous":false,"country":"FR","context":"home","venue":"","city":"Strasbourg","tier":"copper","block":981853,"token":"a34e4796-afed-47ec-8159-f1efe42e1009","at":"2026-12-27 13:58"},{"rank":145,"score":2840,"label":"NeoGeoff","anonymous":false,"country":"FR","context":"home","venue":"","city":"Paris","tier":"copper","block":981593,"token":"b61712c4-a1b5-4b56-930f-9c688a666beb","at":"2026-12-25 19:22"},{"rank":146,"score":2790,"label":"Lorenzolamas","anonymous":false,"country":"FR","context":"home","venue":"","city":"Besançon","tier":"copper","block":981882,"token":"cbdf969d-e60e-413e-bd6c-1c674091543a","at":"2026-12-27 19:29"},{"rank":147,"score":2570,"label":"speedbull","anonymous":false,"country":"FR","context":"home","venue":"","city":"Brest","tier":"copper","block":981729,"token":"c217ff7b-f29e-4f10-a23f-14ff80ec2d91","at":"2026-12-26 19:33"},{"rank":148,"score":2310,"label":"Old AF Gamer","anonymous":false,"country":"CA","context":"home","venue":"","city":"Calgary","tier":"copper","block":982091,"token":"1794f84f-7b85-4416-8c65-4002a301c11f","at":"2026-12-29 01:25"},{"rank":149,"score":2290,"label":"Lorenzolamas","anonymous":false,"country":"FR","context":"home","venue":"","city":"Besançon","tier":"copper","block":981882,"token":"88669e2a-1cfb-4d4f-8dc7-0444e2b4fded","at":"2026-12-27 19:35"},{"rank":150,"score":2270,"label":"NeoGeoff","anonymous":false,"country":"FR","context":"home","venue":"","city":"Paris","tier":"copper","block":981584,"token":"d213f762-3f98-4036-8382-859040a510db","at":"2026-12-25 17:12"},{"rank":151,"score":2140,"label":"Lorenzolamas","anonymous":false,"country":"FR","context":"home","venue":"","city":"Besançon","tier":"copper","block":981882,"token":"65864c11-c299-4117-a89e-88262d90a2ef","at":"2026-12-27 19:31"},{"rank":152,"score":2000,"label":"speedbull","anonymous":false,"country":"FR","context":"home","venue":"","city":"Brest","tier":"copper","block":981864,"token":"42ca152e-fe42-423e-8e95-1c2929c6cf07","at":"2026-12-27 15:12"},{"rank":153,"score":1990,"label":"Lorenzolamas","anonymous":false,"country":"FR","context":"home","venue":"","city":"Besançon","tier":"copper","block":981890,"token":"edbecb77-6a54-4d96-a5ba-d649e6ab4c94","at":"2026-12-27 20:39"},{"rank":154,"score":1740,"label":"NeoGeoff","anonymous":false,"country":"FR","context":"home","venue":"","city":"Paris","tier":"copper","block":981729,"token":"d7a2fcbd-0245-4a7d-bdeb-b5e2b40d2eac","at":"2026-12-26 19:07"},{"rank":155,"score":1650,"label":"Lorenzolamas","anonymous":false,"country":"FR","context":"home","venue":"","city":"Besançon","tier":"copper","block":982056,"token":"7fe80745-9762-4515-a7b0-66d83f7e1459","at":"2026-12-28 18:42"},{"rank":156,"score":1490,"label":"speedbull","anonymous":false,"country":"FR","context":"home","venue":"","city":"Brest","tier":"copper","block":981764,"token":"bd16f2c7-dd6e-43d9-84ca-69b8028b5c44","at":"2026-12-26 23:43"},{"rank":157,"score":1470,"label":"Lorenzolamas","anonymous":false,"country":"FR","context":"home","venue":"","city":"Besançon","tier":"copper","block":981890,"token":"bbbf29ad-d1fe-4942-89e5-61c2a5602765","at":"2026-12-27 19:50"},{"rank":158,"score":1110,"label":"speedbull","anonymous":false,"country":"FR","context":"home","venue":"","city":"Brest","tier":"copper","block":981729,"token":"cd3d3e80-3975-4f2b-9fa1-88fc3586ec33","at":"2026-12-26 19:27"},{"rank":159,"score":720,"label":"NeoGeoff","anonymous":false,"country":"FR","context":"home","venue":"","city":"Paris","tier":"copper","block":982211,"token":"74bc9b94-7a2a-4ec1-9835-9acea8afcc98","at":"2026-12-29 20:06"},{"rank":160,"score":660,"label":"Lorenzolamas","anonymous":false,"country":"FR","context":"home","venue":"","city":"Besançon","tier":"copper","block":981882,"token":"b5e810d8-9e8a-44a3-9281-a6f1d9ea39da","at":"2026-12-27 19:40"},{"rank":161,"score":500,"label":"speedbull","anonymous":false,"country":"FR","context":"home","venue":"","city":"Brest","tier":"copper","block":981764,"token":"be836526-c4ed-4c34-9bed-f239fec80bdb","at":"2026-12-26 23:39"},{"rank":162,"score":360,"label":"NeoGeoff","anonymous":false,"country":"FR","context":"home","venue":"","city":"Paris","tier":"copper","block":982185,"token":"1a928da0-95b4-43fb-aa7c-0dae87b0fc71","at":"2026-12-29 14:27"}],"me":null};
+
+  const fmt=n=>n.toLocaleString('fr-FR');
+  const medal={1:'🥇',2:'🥈',3:'🥉'};
+  // Code pays ISO (« FR ») → drapeau emoji (🇫🇷) via indicateurs régionaux ; sinon 🏳️.
+  const flag=c=>(c&&/^[A-Za-z]{2}$/.test(c))?String.fromCodePoint(...[...c.toUpperCase()].map(x=>0x1F1E6+x.charCodeAt(0)-65)):'🏳️';
+  const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+  // Icône du MONDE d'obtention (partagée avec le RGPC/app) : maison / stream / salle.
+  const ctxIcon=c=>({home:'🎮',stream:'📺',station:'🕹️'}[c]||'🎮');
+  // Provenance : un record STATION porte la salle (nom + ville). home/stream : rien
+  // (le monde par défaut, l'icône suffit) - pas de sur-affichage sur la majorité home.
+  const provText=r=>(r.context==='station')?[r.venue,r.city].filter(Boolean).join(' · '):'';
+
+  // ── Scope géographique : monde 👑 / pays 🏆 / ville 🏅 / salle ⭐ ─────────
+  // Vue FILTRÉE du board mondial (les rangs sont RECALCULÉS localement dans le
+  // scope : « top ville », « top salle »). Le board reste partitionné par monde
+  // en amont ; ici on ne fait que restreindre géographiquement l'affichage.
+  let SCOPE={kind:'world',value:'',label:''};   // initialisé depuis l'URL au 1er render (readScope est hoistée)
+  function readScope(){
+    const q=new URLSearchParams(location.search);
+    if(q.get('venue')) return {kind:'venue',value:q.get('venue'),label:q.get('venue')};
+    if(q.get('city')) return {kind:'city',value:q.get('city'),label:q.get('city')};
+    if(q.get('country')) return {kind:'country',value:q.get('country').toUpperCase(),label:q.get('country').toUpperCase()};
+    return {kind:'world',value:'',label:''};
+  }
+  function inScope(r){
+    if(SCOPE.kind==='world') return true;
+    if(SCOPE.kind==='country') return (r.country||'').toUpperCase()===SCOPE.value;
+    if(SCOPE.kind==='city') return (r.city||'')===SCOPE.value;
+    if(SCOPE.kind==='venue') return (r.venue||'')===SCOPE.value;
+    return true;
+  }
+  function viewBoard(){
+    if(SCOPE.kind==='world') return G.board;
+    let n=0; return G.board.filter(inScope).map(r=>({...r,rank:++n}));
+  }
+  const scopeMedal=()=>({world:'👑',country:'🏆',city:'🏅',venue:'⭐'}[SCOPE.kind]||'👑');
+  // Le NOM du pays dans la langue de la page (« France », « Bolivie ») plutot que son code (2026-10-07). Le
+  // navigateur les connait tous (Intl.DisplayNames) ; sans lui, le code reste. La valeur, elle, reste le code.
+  function countryName(code){
+    try{ return new Intl.DisplayNames([LANG],{type:'region'}).of(code)||code; }catch(e){ return code; }
+  }
+  const scopeLabel=()=>SCOPE.kind==='country'?countryName(SCOPE.value):SCOPE.label;
+  function setScope(s){ SCOPE=s; renderScopeBar(); renderBoard(); }
+  const distinct=sel=>[...new Set(G.board.map(sel).filter(Boolean))];
+  function renderScopeBar(){
+    const el=document.getElementById('scope'); if(!el) return;
+    const countries=distinct(r=>(r.country||'').toUpperCase());
+    const cities=distinct(r=>r.city);
+    const venues=distinct(r=>r.venue);
+    // Rien à cloisonner (un seul lieu/pays) → barre masquée.
+    if(countries.length<=1 && cities.length===0 && venues.length===0){ el.innerHTML=''; return; }
+    const opt=(list,cur,icon)=>list.map(v=>`<option value="${esc(v)}" ${cur===v?'selected':''}>${icon} ${esc(v)}</option>`).join('');
+    const optPays=(list,cur)=>list.map(v=>({v,n:countryName(v)})).sort((a,b)=>a.n.localeCompare(b.n,LANG))
+      .map(({v,n})=>`<option value="${esc(v)}" ${cur===v?'selected':''}>🏆 ${esc(n)}</option>`).join('');
+    let h=`<button class="${SCOPE.kind==='world'?'on':''}" onclick="setScope({kind:'world',value:'',label:''})">👑 ${T('sc_world')}</button>`;
+    if(countries.length>1) h+=`<select onchange="this.value&&setScope({kind:'country',value:this.value,label:this.value})"><option value="">🏆 ${T('sc_country')}</option>${optPays(countries,SCOPE.kind==='country'?SCOPE.value:'')}</select>`;
+    if(cities.length) h+=`<select onchange="this.value&&setScope({kind:'city',value:this.value,label:this.value})"><option value="">🏅 ${T('sc_city')}</option>${opt(cities,SCOPE.kind==='city'?SCOPE.value:'','🏅')}</select>`;
+    if(venues.length) h+=`<select onchange="this.value&&setScope({kind:'venue',value:this.value,label:this.value})"><option value="">⭐ ${T('sc_venue')}</option>${opt(venues,SCOPE.kind==='venue'?SCOPE.value:'','⭐')}</select>`;
+    el.innerHTML=h;
+  }
+
+  function renderBoard(){
+    const view=viewBoard();
+    // podium (jusqu'à 3, s'adapte s'il y en a moins) - top du scope courant.
+    const top=view.slice(0,3);
+    document.getElementById('podium').innerHTML = top.map(r=>{
+      const wi=r.context&&r.context!=='home'?` <span class="wico">${ctxIcon(r.context)}</span>`:'';
+      const pl=r.rank!==1?(r.rank===2?T('p2'):T('p3'))
+        :(SCOPE.kind==='world'?T('p1'):`${scopeMedal()} ${esc(scopeLabel())}`);
+      const pv=provText(r);
+      return `<div class="pod"><div class="medal">${medal[r.rank]||'#'+r.rank}</div>
+        <div class="who">${r.anonymous?T('anon'):esc(r.label)} ${flag(r.country)}${wi}</div>
+        <div class="sc ${r.tier||'pending'}">${fmt(r.score)}</div>
+        <div class="pl">${pl}</div>
+        ${pv?`<div class="when">🕹️ ${esc(pv)}</div>`:(r.at?`<div class="when">${r.at}</div>`:'')}</div>`;
+    }).join('');
+
+    // liste
+    const rows=view;
+    document.getElementById('rows').innerHTML = rows.length ? rows.map(r=>{
+      const wi=r.context&&r.context!=='home'?`<span class="wico">${ctxIcon(r.context)}</span>`:'';
+      const pv=provText(r);
+      const sub=pv?`<span class="prov">🕹️ ${esc(pv)}</span>`:(r.at?`<span class="when">${r.at}</span>`:'');
+      return `<a class="row" href="/records/${G.system}/${G.game}/${G.ruleset}/${r.token}/#${LANG}"><div class="rank">${r.rank}</div>
+        <div class="who">${wi}<span class="flag">${flag(r.country)}</span><span class="nmwrap"><span class="nm">${r.anonymous?T('anon'):esc(r.label)}</span>${sub}</span></div>
+        <div class="sc ${r.tier||'pending'}">${fmt(r.score)}<small>${T('pts')}</small></div></a>`;
+    }).join('')
+      : `<div class="empty">${T('empty')}</div>`;
+  }
+
+  let scopeInit=false;
+  function render(){
+    if(!scopeInit){ SCOPE=readScope(); scopeInit=true; } // depuis l'URL une seule fois (préservé au changement de langue)
+    renderScopeBar();
+    renderBoard();
+    // ta position : remplie par la sonde locale de la borne (renderYou/probeDevice).
+    renderYou();
+
+    document.getElementById('gen').innerHTML =
+      `mis à jour ${G.generated_at} · <span id="gen-n">${G.generation ? 'génération #' + G.generation + ' · ' : ''}</span>${G.total} score(s)` +
+      (G.refresh_min ? ` · <span id="next" title="prochaine mise à jour des records"></span>` : '');
+    startCountdown();
+    loadGeneration();
+  }
+
+  // La dernière génération scellée vit dans un seul fichier, /records/generation.json : elle change à
+  // chaque ancre, et la mettre dans chaque page faisait réécrire tous les classements à chaque fois.
+  let _genLue = false;
+  function loadGeneration(){
+    if (G.generation || _genLue) { showGeneration(G.generation); return; }
+    _genLue = true;
+    fetch('/records/generation.json', { cache: 'no-store' })
+      .then(r => r.ok ? r.json() : null)
+      .then(d => { if (d && d.generation) { G.generation = d.generation; showGeneration(d.generation); } })
+      .catch(() => {});
+  }
+  function showGeneration(n){
+    const el = document.getElementById('gen-n');
+    if (el && n) el.textContent = 'génération #' + n + ' · ';
+  }
+
+  // Décompte « prochaine mise à jour » : le cron serveur régénère toutes les
+  // G.refresh_min minutes, aligné sur l'horloge - on vise le prochain créneau.
+  let _cd = null;
+  function startCountdown(){
+    const iv = (G.refresh_min | 0) * 60;
+    const el = document.getElementById('next');
+    if (!iv || !el) return;
+    if (_cd) clearInterval(_cd);
+    const tick = () => {
+      const now = Math.floor(Date.now() / 1000);
+      const s = Math.max(0, Math.ceil((now + 1) / iv) * iv - now);
+      el.textContent = '🔄 ' + Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+    };
+    tick();
+    _cd = setInterval(tick, 1000);
+  }
+
+  // ── Bloc « ta position » : sonde locale de la borne ─────────────────────────
+  // Sur une borne, la page (nelfeplay.com) interroge l'API locale APIExpose
+  // (127.0.0.1:12345 - joignable depuis HTTPS, exemptée de « mixed content »)
+  // pour le rang de CET appareil + le lien d'identification. Ailleurs (téléphone,
+  // PC), l'appel échoue silencieusement et le bloc reste masqué.
+  let ME=null;
+  function renderYou(){
+    const el=document.getElementById('you'); if(!el) return;
+    if(!ME){el.innerHTML='';return;}
+    const idUrl=ME.identify_url||'http://127.0.0.1:12345/link';
+    const pos = ME.rank!=null
+      ? `<div class="rk">#${fmt(ME.rank)}<small>${T('of')} ${fmt(ME.of)}</small></div>
+         <div class="info"><b>${T('you')}</b> · ${ME.anonymous?T('you_meta'):''}<div>${T('you_hint')}</div></div>`
+      : `<div class="rk">-</div><div class="info"><b>${T('you')}</b><div>${T('you_hint')}</div></div>`;
+    const cta = ME.paired
+      ? `<div class="alt">✓ <a href="https://nelfeplay.com/${LANG}/account">${T('account')}</a></div>`
+      : `<div><a class="cta" href="${idUrl}">🔗 ${T('identify')}</a>
+           <div class="alt">${T('or')} <a href="https://nelfeplay.com/${LANG}/account">${T('account')}</a></div></div>`;
+    el.innerHTML = pos + cta;
+  }
+  async function probeDevice(){
+    try{
+      const r=await fetch(`http://127.0.0.1:12345/api/v1/nelfeplay/records/me?rom_group=${encodeURIComponent(G.game)}&system=${encodeURIComponent(G.system||'')}&ruleset=${encodeURIComponent(G.ruleset)}`,{cache:'no-store'});
+      if(!r.ok) return;
+      ME=await r.json(); renderYou();
+    }catch(e){/* pas sur une borne : pas de bloc « ta position » */}
+  }
+
+  function cp(el){const v=el.getAttribute('data-copy');navigator.clipboard&&navigator.clipboard.writeText(v);
+    el.classList.add('copied');setTimeout(()=>el.classList.remove('copied'),1200);}
+
+  // ===== i18n via #lng =====
+  const I={
+    en:{wiki:"Documentation",verifylink:"Verify",records:"records",crumb:"CERTIFIED RECORDS · %SYS%",ruleset:"Ruleset: 1cc · no continue",metric:"Metric: score",verified:"Verified scores",dumplbl:"Dump fingerprint:",p1:"1st · World",p2:"2nd",p3:"3rd",of:"of",you:"You",you_meta:"unidentified machine",you_hint:"Identify your machine to keep this rank under your name.",identify:"Identify this machine",or:"or",account:"from your account",h_rank:"Rank",h_player:"Player",h_score:"Score",pts:"points",anon:"Anonymous",empty:"No certified score yet - be the first.",l_gold:"just recorded",l_silver:"previous record",l_copper:"before that",l_pend:"awaiting blockchain record",s1n:"01 · Measure",s1h:"RAM monitoring",s1p:"Read from RAM by the homologated component; score and checkpoints sampled at source.",s2n:"02 · Sign",s2h:"On the machine",s2p:"Session passport signed ECDSA P-256, non-exportable hardware key.",s3n:"03 · Verify",s3h:"Server-side",s3p:"Build/core/dump fingerprints, score monotonicity and game-end re-checked.",s4n:"04 · Record",s4h:"On the blockchain",s4p:"Verdict hash timestamped on the blockchain (OpenTimestamps) - provable priority, immutable.",disc:"Static generated page - no server call on read. Only published scores appear."},
+    fr:{wiki:"Documentation",verifylink:"Vérifier",records:"records",crumb:"RECORDS CERTIFIÉS · %SYS%",ruleset:"Règle : 1cc · sans continue",metric:"Métrique : score",verified:"Scores vérifiés",dumplbl:"Empreinte du dump :",p1:"1er · Monde",p2:"2e",p3:"3e",of:"sur",you:"Toi",you_meta:"machine non identifiée",you_hint:"Identifie ta machine pour garder ce rang à ton nom.",identify:"Identifier cette machine",or:"ou",account:"depuis ton compte",h_rank:"Rang",h_player:"Joueur",h_score:"Score",pts:"points",anon:"Anonyme",empty:"Aucun score certifié pour l'instant - sois le premier.",l_gold:"enregistré à l'instant",l_silver:"enregistrement précédent",l_copper:"encore avant",l_pend:"en attente d'enregistrement blockchain",s1n:"01 · Mesure",s1h:"Surveillance de la RAM",s1p:"Lecture RAM par le composant homologué ; score et checkpoints échantillonnés à la source.",s2n:"02 · Signature",s2h:"Sur la machine",s2p:"Passeport de session signé ECDSA P-256, clé matérielle non exportable.",s3n:"03 · Vérification",s3h:"Côté serveur",s3p:"Empreintes build/core/dump, monotonie de la trajectoire et fin de partie revérifiées.",s4n:"04 · Enregistrement",s4h:"Sur la blockchain",s4p:"Empreinte du verdict horodatée sur la blockchain (OpenTimestamps) - antériorité prouvable, immuable.",disc:"Page statique générée - aucune requête serveur à la lecture. Seuls les scores publiés y figurent."},
+    es:{wiki:"Documentación",verifylink:"Verificar",records:"records",crumb:"RÉCORDS CERTIFICADOS · %SYS%",ruleset:"Regla: 1cc · sin continue",metric:"Métrica: puntuación",verified:"Puntuaciones verificadas",dumplbl:"Huella del dump:",p1:"1º · Mundo",p2:"2º",p3:"3º",of:"de",you:"Tú",you_meta:"máquina no identificada",you_hint:"Identifica tu máquina para conservar este puesto.",identify:"Identificar esta máquina",or:"o",account:"desde tu cuenta",h_rank:"Puesto",h_player:"Jugador",h_score:"Puntuación",pts:"puntos",anon:"Anónimo",empty:"Aún no hay puntuación certificada - sé el primero.",l_gold:"recién registrado",l_silver:"registro anterior",l_copper:"antes",l_pend:"pendiente de registro blockchain",s1n:"01 · Medir",s1h:"Monitoreo de la RAM",s1p:"Lectura de RAM por el componente homologado; puntuación y checkpoints en origen.",s2n:"02 · Firmar",s2h:"En la máquina",s2p:"Pasaporte de sesión firmado ECDSA P-256, clave no exportable.",s3n:"03 · Verificar",s3h:"En el servidor",s3p:"Huellas build/core/dump, monotonía y fin de partida revisados.",s4n:"04 · Registro",s4h:"En la blockchain",s4p:"Hash del veredicto sellado en la blockchain (OpenTimestamps) - anterioridad probada, inmutable.",disc:"Página estática generada - sin llamada al servidor. Solo puntuaciones publicadas."},
+    ja:{wiki:"ドキュメント",verifylink:"検証",records:"records",crumb:"認証記録 · %SYS%",ruleset:"ルール：1cc・コンティニュー無し",metric:"指標：スコア",verified:"検証済みスコア",dumplbl:"ダンプの指紋：",p1:"1位・世界",p2:"2位",p3:"3位",of:"/",you:"あなた",you_meta:"未識別の端末",you_hint:"端末を識別してこの順位を自分の名前で保持。",identify:"この端末を識別",or:"または",account:"アカウントから",h_rank:"順位",h_player:"プレイヤー",h_score:"スコア",pts:"点",anon:"匿名",empty:"認証スコアはまだありません - 最初になろう。",l_gold:"記録直後",l_silver:"前回の記録",l_copper:"その前",l_pend:"ブロックチェーン記録待ち",s1n:"01 · 計測",s1h:"RAMの監視",s1p:"認定コンポーネントがRAMを読み取り、発生源で採取。",s2n:"02 · 署名",s2h:"端末で",s2p:"セッションパスポートをECDSA P-256で署名、非エクスポート鍵。",s3n:"03 · 検証",s3h:"サーバー側",s3p:"ビルド/コア/ダンプ指紋、単調性、終了を再確認。",s4n:"04 · 記録",s4h:"ブロックチェーンへ",s4p:"判定ハッシュをブロックチェーンに刻印（OpenTimestamps）- 先行性を証明。",disc:"静的生成ページ - 読み込み時にサーバー呼び出しなし。公開スコアのみ。"},
+    zh:{wiki:"文档",verifylink:"验证",records:"records",crumb:"认证记录 · %SYS%",ruleset:"规则：1cc · 无续关",metric:"指标：分数",verified:"已验证分数",dumplbl:"转储指纹：",p1:"第1名 · 全球",p2:"第2名",p3:"第3名",of:"/",you:"你",you_meta:"未识别设备",you_hint:"识别你的设备以保留此排名。",identify:"识别此设备",or:"或",account:"从你的账户",h_rank:"排名",h_player:"玩家",h_score:"分数",pts:"分",anon:"匿名",empty:"暂无认证分数 - 成为第一名。",l_gold:"刚刚记录",l_silver:"上次记录",l_copper:"更早",l_pend:"等待区块链记录",s1n:"01 · 测量",s1h:"RAM 监控",s1p:"认证组件读取RAM；分数与检查点在源头采样。",s2n:"02 · 签名",s2h:"在本机",s2p:"会话护照以ECDSA P-256签名，密钥不可导出。",s3n:"03 · 验证",s3h:"服务器端",s3p:"构建/核心/转储指纹、单调性、结束校验。",s4n:"04 · 记录",s4h:"记录到区块链",s4p:"裁决哈希封印于区块链（OpenTimestamps）- 可证先后。",disc:"静态生成页面 - 读取时无服务器调用。仅显示已发布分数。"},
+    ko:{wiki:"문서",verifylink:"검증",records:"records",crumb:"인증 기록 · %SYS%",ruleset:"규칙: 1cc · 컨티뉴 없음",metric:"지표: 점수",verified:"검증된 점수",dumplbl:"덤프 지문:",p1:"1위 · 세계",p2:"2위",p3:"3위",of:"/",you:"당신",you_meta:"미식별 기기",you_hint:"기기를 식별해 이 순위를 이름으로 보존.",identify:"이 기기 식별",or:"또는",account:"계정에서",h_rank:"순위",h_player:"플레이어",h_score:"점수",pts:"점",anon:"익명",empty:"아직 인증 점수가 없습니다 - 첫 주자가 되세요.",l_gold:"방금 기록",l_silver:"이전 기록",l_copper:"그 이전",l_pend:"블록체인 기록 대기",s1n:"01 · 측정",s1h:"RAM 모니터링",s1p:"인증 구성요소가 RAM을 읽어 원천에서 채취.",s2n:"02 · 서명",s2h:"기기에서",s2p:"세션 패스포트를 ECDSA P-256으로 서명, 비추출 키.",s3n:"03 · 검증",s3h:"서버에서",s3p:"빌드/코어/덤프 지문, 단조성, 게임 종료 재확인.",s4n:"04 · 기록",s4h:"블록체인에",s4p:"판정 해시를 블록체인에 봉인(OpenTimestamps) - 선후 증명.",disc:"정적 생성 페이지 - 읽기 시 서버 호출 없음. 게시된 점수만 표시."}
+  };
+  // Clés du filtre de scope géographique (fusionnées pour ne pas alourdir les
+  // lignes de dictionnaire ci-dessus). Monde 👑 / pays 🏆 / ville 🏅 / salle ⭐.
+  const SCOPE_I={
+    en:{sc_world:"World",sc_country:"Country",sc_city:"City",sc_venue:"Venue"},
+    fr:{sc_world:"Monde",sc_country:"Pays",sc_city:"Ville",sc_venue:"Salle"},
+    es:{sc_world:"Mundo",sc_country:"País",sc_city:"Ciudad",sc_venue:"Sala"},
+    ja:{sc_world:"世界",sc_country:"国",sc_city:"都市",sc_venue:"会場"},
+    zh:{sc_world:"全球",sc_country:"国家",sc_city:"城市",sc_venue:"场馆"},
+    ko:{sc_world:"세계",sc_country:"국가",sc_city:"도시",sc_venue:"장소"}
+  };
+  for(const l in SCOPE_I){ Object.assign(I[l]||(I[l]={}), SCOPE_I[l]); }
+  let LANG='en';
+  function T(k){return (I[LANG]||I.en)[k] ?? (I.en[k]||k)}
+  function apply(){document.documentElement.lang=LANG;document.querySelectorAll('[data-t]').forEach(e=>{const v=(I[LANG]||I.en)[e.getAttribute('data-t')];if(v==null)return;if(v.includes('%SYS%'))e.innerHTML=v.split('%SYS%').join('<span translate="no">'+(G.system_name||'')+'</span>');else e.textContent=v});const vl=document.getElementById('verifylink');if(vl){vl.textContent='🔎 '+T('verifylink');vl.href='https://nelfeplay.com/verify/#'+LANG;}const wk=document.getElementById('wikilink');if(wk)wk.textContent='📖 '+T('wiki');render()}
+  function setLang(l,btn){LANG=l;document.querySelectorAll('.langs button').forEach(b=>b.removeAttribute('aria-current'));if(btn)btn.setAttribute('aria-current','true');
+    const rest=(location.hash.split('|')[1]||'');location.hash=l+(rest?('|'+rest):'');apply()}
+  LANG=(location.hash||'#en').replace('#','').split('|')[0]||'en';if(!I[LANG])LANG='en';
+  const cur=[...document.querySelectorAll('.langs button')].find(x=>x.getAttribute('onclick').includes("'"+LANG+"'"));
+  if(cur){document.querySelectorAll('.langs button').forEach(x=>x.removeAttribute('aria-current'));cur.setAttribute('aria-current','true')}
+  apply();
+  // La sonde interroge l'API locale d'une BORNE (127.0.0.1). Lancée depuis
+  // une page HTTPS publique, elle fait demander au navigateur une permission
+  // d'accès au réseau local - à chaque visite, sur chaque téléphone, pour un
+  // appel qui ne peut pas aboutir là : le téléphone n'est pas la borne.
+  //
+  // Elle n'est donc tentée que si l'adresse le demande. Une borne qui ouvre
+  // cette page ajoute « ?borne=1 » ; personne d'autre ne paie la question.
+  if (new URLSearchParams(location.search).get('borne') === '1') { probeDevice(); }
+</script>
+</body></html>
